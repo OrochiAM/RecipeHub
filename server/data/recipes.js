@@ -87,7 +87,7 @@ const recipes = [
     author: 'Sara Nikolić',
     rating: 3,
     difficulty: 'intermediate',
-    totalMinutes: 55,
+    totalMinutes: 65,
     tags: ['spicy', 'vegan', 'halal'],
     ingredients: [
       { amount: 400, unit: 'g', name: 'chickpeas' },

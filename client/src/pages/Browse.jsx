@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Card from '../components/Card';
+import { NavLink } from 'react-router-dom';
 
 export default function Browse() {
   const [recipes, setRecipes] = useState([]);
@@ -18,9 +19,13 @@ export default function Browse() {
   return (
     <main className="browse-page">
       <h1>BROWSE PAGE</h1>
-      {recipes.map((r) => (
-        <Card recipe={r} />
-      ))}
+      <section className="card-container">
+        {recipes.map((r) => (
+          <NavLink to={`${r.id}`}>
+            <Card recipe={r} />
+          </NavLink>
+        ))}
+      </section>
     </main>
   );
 }
