@@ -2,6 +2,8 @@
 
 :root {
   --red: #cd400b;
+  --yellow: #d99b06;
+  --green: #2e9a71;
   --beige: #ede0cb;
   --white: #f7f4ef;
   --border-radius: 12px;
@@ -29,7 +31,7 @@ a {
 
 .navbar {
   width: 100%;
-  padding: 3.5em 4em;
+  padding: 2em 4em;
 
   display: flex;
   justify-content: space-between;
@@ -69,6 +71,7 @@ a {
 
 main {
   padding: 1em 4em;
+  padding-bottom: 3em;
 }
 
 body:has(.home-page) {
@@ -88,10 +91,20 @@ body:has(.recipe-page) {
     linear-gradient(to right, #cd400b11 1px, transparent 1px);
 }
 
+.browse-page {
+  padding-bottom: 4em;
+
+  h1 {
+    text-align: center;
+    margin: 0.5em 0;
+  }
+}
+
 .card-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1em;
+  display: grid;
+  gap: 2em;
+  grid-template-columns: repeat(auto-fill, minmax(300px, max-content));
+  justify-content: center;
 }
 
 .card {
@@ -140,9 +153,104 @@ body:has(.recipe-page) {
   }
 }
 
-.steps {
-  margin-top: 3em;
+.recipe-page {
   display: flex;
-  flex-direction: column;
-  gap: 2em;
+  justify-content: space-between;
+
+  .recipe-info {
+    width: 550px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+
+    .recipe-image {
+      width: inherit;
+      padding: 1.5em;
+
+      border-radius: var(--border-radius);
+      background-color: var(--beige);
+
+      img {
+        width: 100%;
+        height: 100%;
+
+        border-radius: calc(var(--border-radius) - var(--border-radius) / 2);
+
+        object-fit: cover;
+      }
+    }
+
+    .recipe-title {
+      font-family: 'Funnel Display';
+      font-weight: 500;
+      font-size: 30px;
+    }
+
+    .stars-time {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .recipe-description {
+      text-align: justify;
+    }
+  }
+
+  .recipe-steps {
+    width: 800px;
+    padding: 3em 5em;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+
+    border-radius: var(--border-radius);
+    background-color: var(--beige);
+
+    h2 {
+      font-size: 30px;
+    }
+
+    .step {
+      .text-section {
+        display: flex;
+        gap: 1em;
+
+        .index {
+          width: 45px;
+          height: 45px;
+
+          padding-left: 0.2em;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          font-family: 'Funnel Display';
+          font-size: 20px;
+          text-align: center;
+          font-weight: 500;
+
+          border-radius: var(--border-radius);
+          background-color: var(--yellow);
+        }
+
+        .text {
+          width: calc(100% - 45px - 1em);
+          margin-top: 12px;
+
+          text-align: justify;
+        }
+      }
+
+      img {
+        width: 450px;
+
+        margin-top: 1em;
+        margin-left: calc(45px + 1em);
+
+        border-radius: var(--border-radius);
+      }
+    }
+  }
 }
