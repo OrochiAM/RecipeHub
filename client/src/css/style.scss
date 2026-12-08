@@ -73,11 +73,14 @@ main {
 
 body:has(.home-page) {
   background-color: var(--beige);
+  overflow-y: scroll;
 }
 
 body:has(.browse-page),
 body:has(.recipe-page) {
   background-color: var(--white);
+
+  overflow-y: scroll;
 
   background-size: 50px 50px;
   background-image:
