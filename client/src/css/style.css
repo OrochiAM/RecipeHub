@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Elms+Sans:ital,wght@0,100..900;1,100..900&family=Funnel+Display:wght@300..800&display=swap");
+:root {
+  --red: #cd400b;
+  --beige: #ede0cb;
+  --white: #f7f4ef;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Elms Sans";
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Funnel Display";
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+.navbar {
+  width: 100%;
+  padding: 3.5em 4em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navbar .logo {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  font-size: 24px;
+  font-family: "Funnel Display";
+}
+.navbar .logo img {
+  width: 30px;
+}
+.navbar nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1em;
+}
+.navbar nav li {
+  font-family: "Funnel Display";
+  font-size: 20px;
+}
+.navbar nav li a:hover {
+  color: var(--red);
+}
+
+main {
+  padding: 1em 4em;
+}
+
+body:has(.home-page) {
+  background-color: var(--beige);
+}
+
+body:has(.browse-page) {
+  background-color: var(--white);
+  background-size: 50px 50px;
+  background-image: linear-gradient(to top, rgba(205, 64, 11, 0.0666666667) 1px, transparent 1px), linear-gradient(to right, rgba(205, 64, 11, 0.0666666667) 1px, transparent 1px);
+}/*# sourceMappingURL=style.css.map */

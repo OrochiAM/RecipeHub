@@ -1,24 +1,19 @@
-import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import Browse from './pages/Browse';
+import Home from './pages/Home';
+import './css/style.css';
 
 function App() {
-  const [recipes, setRecipes] = useState([]);
-
-  const fetchData = async () => {
-    const res = await fetch('http://localhost:8000/api/recipes');
-    const data = await res.json();
-
-    setRecipes(data);
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
   return (
-    <main>
-      {recipes.map((r) => (
-        <h1>{r.id + ' ' + r.title}</h1>
-      ))}
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="recipes" element={<Browse />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
