@@ -37,11 +37,11 @@ a {
   display: flex;
   gap: 0.5em;
   align-items: center;
-  font-size: 24px;
+  font-size: 20px;
   font-family: "Funnel Display";
 }
 .navbar .logo img {
-  width: 30px;
+  width: 25px;
 }
 .navbar nav ul {
   display: flex;
@@ -64,7 +64,8 @@ body:has(.home-page) {
   background-color: var(--beige);
 }
 
-body:has(.browse-page) {
+body:has(.browse-page),
+body:has(.recipe-page) {
   background-color: var(--white);
   background-size: 50px 50px;
   background-image: linear-gradient(to top, rgba(205, 64, 11, 0.0666666667) 1px, transparent 1px), linear-gradient(to right, rgba(205, 64, 11, 0.0666666667) 1px, transparent 1px);
@@ -107,10 +108,9 @@ body:has(.browse-page) {
   border-radius: calc(var(--border-radius) - var(--border-radius) / 2);
 }
 .card .title {
-  height: 2lh;
   font-family: "Funnel Display";
   font-weight: 600;
-  font-size: 30px;
+  font-size: 25px;
   margin-bottom: 0.5em;
 }
 .card .time-author {

@@ -14,10 +14,10 @@ export default function Navbar() {
       <nav>
         <ul>
           <li>
-            <NavLink to="/">HOME </NavLink>
+            <NavLink to="/">Home</NavLink>
           </li>
           <li>
-            <NavLink to="/recipes">BROWSE</NavLink>
+            <NavLink to="/recipes">Browse</NavLink>
           </li>
         </ul>
       </nav>

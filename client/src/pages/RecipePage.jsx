@@ -20,22 +20,35 @@ export default function RecipePage() {
 
   if (error)
     return (
-      <main>
+      <main className="recipe-page">
         <p>{error}</p>
       </main>
     );
   if (!recipe)
     return (
-      <main>
+      <main className="recipe-page">
         <p>Loading...</p>
       </main>
     );
 
   return (
-    <main>
+    <main className="recipe-page">
       <h1>{recipe.title}</h1>
       <img src={recipe.image} />
+
+      <div className="ingredients">
+        <h2>INGREDIENTS:</h2>
+        <ol>
+          {recipe.ingredients.map((i) => (
+            <li>
+              <h2>{`${i.name} ${i.amount}${i.unit}`}</h2>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <br></br>
       <div className="tags">
+        <h2>TAGS:</h2>
         <h2>{recipe.difficulty}</h2>
         {recipe.tags.map((t) => (
           <h2>{t}</h2>
