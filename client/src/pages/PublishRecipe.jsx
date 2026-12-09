@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { hourFormatString } from '../utils/format';
 
 export default function PublishRecipe() {
-  const [time, setTime] = useState(300);
+  const [time, setTime] = useState(0);
 
   const handleTimeInput = (e) => {
     setTime(e.target.value);
@@ -17,8 +17,9 @@ export default function PublishRecipe() {
           name="time"
           id="time"
           step="15"
-          max="600"
+          max="300"
           className="time"
+          value={time}
           onChange={handleTimeInput}
         />
         <output id="out" for="time">

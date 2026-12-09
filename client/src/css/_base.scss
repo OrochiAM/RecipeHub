@@ -69,19 +69,31 @@ body:has(.publish-page) {
     ul {
       display: flex;
       list-style: none;
-      gap: 1em;
+      gap: 1.6em;
     }
 
     li {
       font-family: 'Funnel Display';
       font-size: 20px;
 
-      a:hover {
-        color: var(--red);
+      a {
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+
+        img {
+          width: 20px;
+        }
       }
 
-      a.active {
+      a.active,
+      a:hover {
         color: var(--red);
+
+        img {
+          filter: brightness(0) saturate(100%) invert(32%) sepia(95%)
+            saturate(994%) hue-rotate(347deg) brightness(89%) contrast(111%);
+        }
       }
     }
   }
@@ -119,7 +131,7 @@ body:has(.publish-page) {
       gap: 0.3em;
 
       img {
-        height: 20px;
+        height: 19px;
       }
     }
   }
@@ -132,10 +144,12 @@ body:has(.publish-page) {
   }
 
   .title {
+    margin-bottom: 1em;
+    margin-top: 0.2em;
+
     font-family: 'Funnel Display';
     font-weight: 600;
     font-size: 25px;
-    margin-bottom: 0.5em;
   }
 
   .time-author {
@@ -152,32 +166,30 @@ body:has(.publish-page) {
     appearance: none;
     width: 400px;
     background: none;
+
     &::-webkit-slider-runnable-track {
       height: 3px;
-
-      background-image: linear-gradient(
-        to right,
-        transparent 20px,
-        #000 20px,
-        #000 calc(100% - 20px),
-        transparent calc(100% - 20px)
-      );
+      background: #000;
+      border-radius: 3px;
     }
 
     &::-webkit-slider-thumb {
-      content: 'ALO';
       anchor-name: --thumb;
 
+      -webkit-appearance: none;
       appearance: none;
 
       width: 40px;
       height: 40px;
+      margin-top: -18px;
 
       background-image: url('../assets/tags/clock.svg');
-      background-size: cover;
+      background-size: 40px 40px;
+      background-position: center;
+      background-repeat: no-repeat;
 
-      margin-top: -17px;
-
+      border: solid 1px var(--red);
+      border-radius: 20px;
       cursor: grab;
     }
 
@@ -189,8 +201,9 @@ body:has(.publish-page) {
   output {
     position: absolute;
     position-anchor: --thumb;
-
     position-area: bottom;
     margin-bottom: 8px;
+
+    font-size: 18px;
   }
 }

@@ -1,12 +1,15 @@
 import { NavLink } from 'react-router-dom';
-import logoRed from '../assets/logoRed.svg';
+import LogoRed from '../assets/logoRed.svg';
+import HomeIcon from '../assets/tags/home.svg';
+import SearchIcon from '../assets/tags/search.svg';
+import AddIcon from '../assets/tags/add.svg';
 
 export default function Navbar() {
   return (
     <header className="navbar">
       <NavLink to="/">
         <div className="logo">
-          <img src={logoRed} alt="" />
+          <img src={LogoRed} alt="" />
           <p>RecipeHub</p>
         </div>
       </NavLink>
@@ -19,7 +22,8 @@ export default function Navbar() {
               to="/"
               className={({ isActive }) => (isActive ? 'active' : null)}
             >
-              Home
+              <img src={HomeIcon} alt="" />
+              <p>Home</p>
             </NavLink>
           </li>
           <li>
@@ -28,7 +32,8 @@ export default function Navbar() {
               to="/recipes"
               className={({ isActive }) => (isActive ? 'active' : null)}
             >
-              Browse
+              <img src={SearchIcon} alt="" />
+              <p>Browse</p>
             </NavLink>
           </li>
           <li>
@@ -37,7 +42,8 @@ export default function Navbar() {
               to="/publish"
               className={({ isActive }) => (isActive ? 'active' : null)}
             >
-              Publish Recipe
+              <img src={AddIcon} alt="" />
+              <p>Publish Recipe</p>
             </NavLink>
           </li>
         </ul>

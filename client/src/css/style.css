@@ -4,7 +4,7 @@
   --yellow: #d99b06;
   --green: #2e9a71;
   --beige: #ede0cb;
-  --dark-beige: hsl(from var(--beige) calc(h - 1) s calc(l - 3));
+  --dark-beige: hsl(from var(--beige) calc(h - 2) s calc(l - 2.5));
   --white: #f7f4ef;
   --border-radius: 12px;
   --checkered-background:
@@ -76,17 +76,27 @@ body:has(.publish-page) {
 .navbar nav ul {
   display: flex;
   list-style: none;
-  gap: 1em;
+  gap: 1.6em;
 }
 .navbar nav li {
   font-family: "Funnel Display";
   font-size: 20px;
 }
+.navbar nav li a {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.navbar nav li a img {
+  width: 20px;
+}
+.navbar nav li a.active,
 .navbar nav li a:hover {
   color: var(--red);
 }
-.navbar nav li a.active {
-  color: var(--red);
+.navbar nav li a.active img,
+.navbar nav li a:hover img {
+  filter: brightness(0) saturate(100%) invert(32%) sepia(95%) saturate(994%) hue-rotate(347deg) brightness(89%) contrast(111%);
 }
 @media (width < 750px) {
   .navbar {
@@ -119,7 +129,7 @@ body:has(.publish-page) {
 }
 .card .tags-rating .tags img,
 .card .tags-rating .stars img {
-  height: 20px;
+  height: 19px;
 }
 .card > img {
   width: 100%;
@@ -129,10 +139,11 @@ body:has(.publish-page) {
   border-radius: calc(var(--border-radius) - var(--border-radius) / 2);
 }
 .card .title {
+  margin-bottom: 1em;
+  margin-top: 0.2em;
   font-family: "Funnel Display";
   font-weight: 600;
   font-size: 25px;
-  margin-bottom: 0.5em;
 }
 .card .time-author {
   display: flex;
@@ -151,18 +162,22 @@ body:has(.publish-page) {
 }
 .slider-time .time::-webkit-slider-runnable-track {
   height: 3px;
-  background-image: linear-gradient(to right, transparent 20px, #000 20px, #000 calc(100% - 20px), transparent calc(100% - 20px));
+  background: #000;
+  border-radius: 3px;
 }
 .slider-time .time::-webkit-slider-thumb {
-  content: "ALO";
   anchor-name: --thumb;
   -webkit-appearance: none;
-          appearance: none;
+  appearance: none;
   width: 40px;
   height: 40px;
+  margin-top: -18px;
   background-image: url("../assets/tags/clock.svg");
-  background-size: cover;
-  margin-top: -17px;
+  background-size: 40px 40px;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: solid 1px var(--red);
+  border-radius: 20px;
   cursor: grab;
 }
 .slider-time .time::-webkit-slider-thumb:active {
@@ -173,6 +188,7 @@ body:has(.publish-page) {
   position-anchor: --thumb;
   position-area: bottom;
   margin-bottom: 8px;
+  font-size: 18px;
 }
 
 .home-page {
@@ -325,4 +341,10 @@ body:has(.publish-page) {
   .recipe-page .recipe-steps {
     padding: 2em;
   }
+}
+
+.publish-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
 }/*# sourceMappingURL=style.css.map */
