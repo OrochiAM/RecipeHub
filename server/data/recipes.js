@@ -2,13 +2,14 @@ const recipes = [
   {
     id: 1,
     title: 'Chicken Wings',
-    description: 'Sticky honey and chili wings with sesame seeds.',
+    description:
+      'Sticky honey and chili wings with sesame seeds. The skin turns crisp and caramelized in the oven while the meat stays juicy. Great for sharing at dinner or serving as a snack on game night.',
     image: 'https://placehold.co/800x540?text=Chicken+Wings',
     author: 'Aleksa Milić',
     rating: 4,
     difficulty: 'intermediate',
     totalMinutes: 120,
-    tags: ['spicy', 'halal'],
+    tags: ['spicy'],
     ingredients: [
       { amount: 1000, unit: 'g', name: 'chicken wings' },
       { amount: 3, unit: 'tbsp', name: 'honey' },
@@ -17,11 +18,11 @@ const recipes = [
     ],
     steps: [
       {
-        text: 'Marinate the wings in honey and chili sauce for 1 hour.',
+        text: 'Pat the wings dry with paper towels. Mix the honey and chili sauce in a large bowl, add the wings and toss until each piece is coated. Cover and marinate in the fridge for 1 hour.',
         image: 'https://placehold.co/400x300?text=Marinate',
       },
       {
-        text: 'Bake at 200°C for 45 minutes, turning once.',
+        text: 'Preheat the oven to 200°C and line a tray with baking paper. Spread the wings out so they do not touch, then bake for 45 minutes, turning once halfway through, until golden and fully cooked.',
         image: 'https://placehold.co/400x300?text=Bake',
       },
       { text: 'Sprinkle with sesame seeds and serve.', image: null },
@@ -36,7 +37,7 @@ const recipes = [
     rating: 5,
     difficulty: 'beginner',
     totalMinutes: 40,
-    tags: ['vegan', 'halal'],
+    tags: ['vegan'],
     ingredients: [
       { amount: 800, unit: 'g', name: 'tomatoes' },
       { amount: 1, unit: 'pc', name: 'onion' },
@@ -53,7 +54,8 @@ const recipes = [
   {
     id: 3,
     title: 'Beef Ramen',
-    description: 'Slow-cooked broth with tender beef and noodles.',
+    description:
+      'A rich, slow-cooked broth with tender beef and springy noodles. It takes most of the day, but the work is simple and the deep flavor is worth the wait. Chili paste adds gentle heat that you can adjust to taste.',
     image: 'https://placehold.co/800x540?text=Beef+Ramen',
     author: 'Luka Petrović',
     rating: 4,
@@ -69,10 +71,13 @@ const recipes = [
     ],
     steps: [
       {
-        text: 'Simmer the beef in water for 5 hours.',
+        text: 'Place the beef shank in a large pot, cover it with the water and bring to a boil. Skim off the foam, lower the heat and simmer for 5 hours, until the meat is soft enough to pull apart with a fork.',
         image: 'https://placehold.co/400x300?text=Broth',
       },
-      { text: 'Season the broth with chili paste and mirin.', image: null },
+      {
+        text: 'Take out the beef and set it aside to rest. Stir the chili paste and mirin into the broth, taste it and adjust the seasoning.',
+        image: null,
+      },
       {
         text: 'Cook the noodles and assemble the bowls.',
         image: 'https://placehold.co/400x300?text=Assemble',
@@ -88,7 +93,7 @@ const recipes = [
     rating: 3,
     difficulty: 'intermediate',
     totalMinutes: 65,
-    tags: ['spicy', 'vegan', 'halal'],
+    tags: ['spicy', 'vegan'],
     ingredients: [
       { amount: 400, unit: 'g', name: 'chickpeas' },
       { amount: 400, unit: 'ml', name: 'coconut milk' },
@@ -111,7 +116,7 @@ const recipes = [
     rating: 5,
     difficulty: 'beginner',
     totalMinutes: 20,
-    tags: ['halal'],
+    tags: [],
     ingredients: [
       { amount: 200, unit: 'g', name: 'flour' },
       { amount: 2, unit: 'pc', name: 'eggs' },
@@ -128,13 +133,14 @@ const recipes = [
   {
     id: 6,
     title: 'Sourdough Bread',
-    description: 'Crusty homemade bread with a long fermentation.',
+    description:
+      'Crusty homemade bread with a chewy crumb and a mild tang. The long fermentation does most of the work, so you only need a few minutes of hands-on time and some patience.',
     image: 'https://placehold.co/800x540?text=Sourdough+Bread',
     author: 'Mina Jović',
     rating: 2,
     difficulty: 'advanced',
     totalMinutes: 600,
-    tags: ['vegan', 'halal'],
+    tags: ['vegan'],
     ingredients: [
       { amount: 500, unit: 'g', name: 'bread flour' },
       { amount: 350, unit: 'ml', name: 'water' },
@@ -143,7 +149,7 @@ const recipes = [
     ],
     steps: [
       {
-        text: 'Mix the dough and let it rise for 8 hours.',
+        text: 'Mix the flour, water and starter until no dry spots remain. Rest for 30 minutes, add the salt and knead briefly. Cover the bowl and let the dough rise at room temperature for 8 hours.',
         image: 'https://placehold.co/400x300?text=Dough',
       },
       { text: 'Shape the loaf and let it rest for 1 hour.', image: null },

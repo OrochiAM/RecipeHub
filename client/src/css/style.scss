@@ -2,7 +2,10 @@
 
 :root {
   --red: #cd400b;
+  --yellow: #d99b06;
+  --green: #2e9a71;
   --beige: #ede0cb;
+  --dark-beige: hsl(from var(--beige) calc(h - 1) s calc(l - 3));
   --white: #f7f4ef;
   --border-radius: 12px;
 }
@@ -29,7 +32,7 @@ a {
 
 .navbar {
   width: 100%;
-  padding: 3.5em 4em;
+  padding: 2em 4em;
 
   display: flex;
   justify-content: space-between;
@@ -65,10 +68,19 @@ a {
       }
     }
   }
+
+  @media (width < 750px) {
+    padding: 1em;
+  }
 }
 
 main {
   padding: 1em 4em;
+  padding-bottom: 3em;
+
+  @media (width < 750px) {
+    padding: 1em;
+  }
 }
 
 body:has(.home-page) {
@@ -88,20 +100,37 @@ body:has(.recipe-page) {
     linear-gradient(to right, #cd400b11 1px, transparent 1px);
 }
 
+.browse-page {
+  padding-bottom: 4em;
+
+  h1 {
+    text-align: center;
+    margin: 0.5em 0;
+  }
+}
+
 .card-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1em;
+  display: grid;
+  gap: 2em;
+  grid-template-columns: repeat(auto-fill, minmax(300px, max-content));
+  justify-content: center;
 }
 
 .card {
-  margin-top: 1em;
   width: 300px;
+  margin-top: 1em;
   padding: 1.5em;
+
   border-radius: var(--border-radius);
   background-color: var(--beige);
 
   cursor: pointer;
+
+  transition-duration: 0.2s;
+
+  &:hover {
+    background-color: var(--dark-beige);
+  }
 
   .tags-rating {
     display: flex;
@@ -140,9 +169,151 @@ body:has(.recipe-page) {
   }
 }
 
-.steps {
-  margin-top: 3em;
+.recipe-page {
   display: flex;
-  flex-direction: column;
-  gap: 2em;
+  justify-content: space-between;
+
+  .recipe-info {
+    width: 35%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+
+    .recipe-image {
+      width: 100%;
+      padding: 1.5em;
+
+      border-radius: var(--border-radius);
+      background-color: var(--beige);
+
+      img {
+        width: 100%;
+        height: 100%;
+
+        border-radius: calc(var(--border-radius) - var(--border-radius) / 2);
+
+        object-fit: cover;
+      }
+    }
+
+    .recipe-title {
+      font-family: 'Funnel Display';
+      font-weight: 500;
+      font-size: 30px;
+    }
+
+    .stars-time {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .recipe-description {
+      text-align: justify;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5em;
+
+      .tag {
+        padding: 0.5em 0.8em;
+
+        display: flex;
+        gap: 0.5em;
+
+        border-radius: var(--border-radius);
+        background-color: var(--beige);
+
+        cursor: pointer;
+
+        transition-duration: 0.2s;
+
+        &:hover {
+          background-color: var(--dark-beige);
+        }
+
+        img {
+          width: 20px;
+        }
+      }
+    }
+  }
+
+  .recipe-steps {
+    width: 60%;
+    padding: 3em 5em;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+
+    border-radius: var(--border-radius);
+    background-color: var(--beige);
+
+    h2 {
+      font-size: 30px;
+    }
+
+    .step {
+      .text-section {
+        display: flex;
+        gap: 1em;
+
+        .index {
+          width: 45px;
+          height: 45px;
+
+          padding-left: 0.2em;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          font-family: 'Funnel Display';
+          font-size: 20px;
+          text-align: center;
+          font-weight: 500;
+
+          border-radius: var(--border-radius);
+          background-color: var(--yellow);
+        }
+
+        .text {
+          width: calc(100% - 45px - 1em);
+          margin-top: 12px;
+
+          text-align: justify;
+        }
+      }
+
+      img {
+        width: 70%;
+
+        margin-top: 1em;
+        margin-left: calc(45px + 1em);
+
+        border-radius: var(--border-radius);
+      }
+    }
+  }
+
+  @media (width < 750px) {
+    flex-direction: column;
+    gap: 2em;
+
+    .recipe-info {
+      width: 100%;
+    }
+
+    .recipe-steps {
+      width: 100%;
+    }
+  }
+
+  @media (width < 900px) {
+    .recipe-steps {
+      padding: 2em;
+    }
+  }
 }

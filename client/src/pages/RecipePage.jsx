@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Card from '../components/Card';
+import Stars from '../components/Stars';
+import { hourFormatString } from '../utils/format';
+import Tags from '../components/Tags';
 
 export default function RecipePage() {
   const [recipe, setRecipe] = useState(null);
@@ -33,33 +36,45 @@ export default function RecipePage() {
 
   return (
     <main className="recipe-page">
-      <h1>{recipe.title}</h1>
-      <img src={recipe.image} />
+      <div className="recipe-info">
+        <div className="recipe-image">
+          <img src={recipe.image} />
+        </div>
+        <p className="recipe-title">{recipe.title}</p>
 
-      <div className="ingredients">
+        <div className="stars-time">
+          <Stars rating={recipe.rating} />
+          <p>{hourFormatString(recipe.totalMinutes)}</p>
+        </div>
+
+        <div className="tags">
+          <Tags
+            tags={[recipe.difficulty, ...recipe.tags]}
+            variation="with-text"
+          />
+        </div>
+
+        <p className="recipe-description">{recipe.description}</p>
+
         <h2>INGREDIENTS:</h2>
-        <ol>
-          {recipe.ingredients.map((i) => (
-            <li>
-              <h2>{`${i.name} ${i.amount}${i.unit}`}</h2>
-            </li>
-          ))}
-        </ol>
+        <div className="ingredients">
+          <ol>
+            {recipe.ingredients.map((i) => (
+              <li>{`${i.name} ${i.amount}${i.unit}`}</li>
+            ))}
+          </ol>
+        </div>
       </div>
-      <br></br>
-      <div className="tags">
-        <h2>TAGS:</h2>
-        <h2>{recipe.difficulty}</h2>
-        {recipe.tags.map((t) => (
-          <h2>{t}</h2>
-        ))}
-      </div>
-      <div className="steps">
+
+      <div className="recipe-steps">
+        <h2>Recipe:</h2>
         {recipe.steps.map((s, index) => (
           <div className="step">
-            <h2>{index + 1}</h2>
+            <div className="text-section">
+              <p className="index">{index + 1}.</p>
+              <p className="text">{s.text}</p>
+            </div>
             {s.image ? <img src={s.image} /> : null}
-            <p>{s.text}</p>
           </div>
         ))}
       </div>
