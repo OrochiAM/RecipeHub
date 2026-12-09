@@ -29,6 +29,29 @@ a {
   color: #000;
 }
 
+main {
+  padding: 1em 4em;
+  padding-bottom: 3em;
+}
+@media (width < 750px) {
+  main {
+    padding: 1em;
+  }
+}
+
+body:has(.home-page) {
+  background-color: var(--beige);
+  overflow-y: scroll;
+}
+
+body:has(.browse-page),
+body:has(.recipe-page) {
+  background-color: var(--white);
+  overflow-y: scroll;
+  background-size: 50px 50px;
+  background-image: linear-gradient(to top, rgba(205, 64, 11, 0.0666666667) 1px, transparent 1px), linear-gradient(to right, rgba(205, 64, 11, 0.0666666667) 1px, transparent 1px);
+}
+
 .navbar {
   width: 100%;
   padding: 2em 4em;
@@ -58,48 +81,13 @@ a {
 .navbar nav li a:hover {
   color: var(--red);
 }
+.navbar nav li a.active {
+  color: var(--red);
+}
 @media (width < 750px) {
   .navbar {
     padding: 1em;
   }
-}
-
-main {
-  padding: 1em 4em;
-  padding-bottom: 3em;
-}
-@media (width < 750px) {
-  main {
-    padding: 1em;
-  }
-}
-
-body:has(.home-page) {
-  background-color: var(--beige);
-  overflow-y: scroll;
-}
-
-body:has(.browse-page),
-body:has(.recipe-page) {
-  background-color: var(--white);
-  overflow-y: scroll;
-  background-size: 50px 50px;
-  background-image: linear-gradient(to top, rgba(205, 64, 11, 0.0666666667) 1px, transparent 1px), linear-gradient(to right, rgba(205, 64, 11, 0.0666666667) 1px, transparent 1px);
-}
-
-.browse-page {
-  padding-bottom: 4em;
-}
-.browse-page h1 {
-  text-align: center;
-  margin: 0.5em 0;
-}
-
-.card-container {
-  display: grid;
-  gap: 2em;
-  grid-template-columns: repeat(auto-fill, minmax(300px, max-content));
-  justify-content: center;
 }
 
 .card {
@@ -129,7 +117,7 @@ body:has(.recipe-page) {
 .card .tags-rating .stars img {
   height: 20px;
 }
-.card img {
+.card > img {
   width: 100%;
   height: 180px;
   -o-object-fit: cover;
@@ -145,6 +133,21 @@ body:has(.recipe-page) {
 .card .time-author {
   display: flex;
   justify-content: space-between;
+}
+
+.browse-page {
+  padding-bottom: 4em;
+}
+.browse-page h1 {
+  text-align: center;
+  margin: 0.5em 0;
+}
+
+.card-container {
+  display: grid;
+  gap: 2em;
+  grid-template-columns: repeat(auto-fill, minmax(300px, max-content));
+  justify-content: center;
 }
 
 .recipe-page {

@@ -8,16 +8,28 @@ export default function Navbar() {
         <div className="logo">
           <img src={logoRed} alt="" />
           <p>RecipeHub</p>
-        </div>{' '}
+        </div>
       </NavLink>
 
       <nav>
         <ul>
           <li>
-            <NavLink to="/">Home</NavLink>
+            <NavLink
+              end
+              to="/"
+              className={({ isActive }) => (isActive ? 'active' : null)}
+            >
+              Home
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/recipes">Browse</NavLink>
+            <NavLink
+              end
+              to="/recipes"
+              className={({ isActive }) => (isActive ? 'active' : null)}
+            >
+              Browse
+            </NavLink>
           </li>
         </ul>
       </nav>

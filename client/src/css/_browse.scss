@@ -1,0 +1,15 @@
+.browse-page {
+  padding-bottom: 4em;
+
+  h1 {
+    text-align: center;
+    margin: 0.5em 0;
+  }
+}
+
+.card-container {
+  display: grid;
+  gap: 2em;
+  grid-template-columns: repeat(auto-fill, minmax(300px, max-content));
+  justify-content: center;
+}

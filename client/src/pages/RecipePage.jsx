@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import Card from '../components/Card';
 import Stars from '../components/Stars';
 import { hourFormatString } from '../utils/format';
 import Tags from '../components/Tags';
@@ -12,14 +11,20 @@ export default function RecipePage() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const res = await fetch(`http://localhost:8000/api/recipes/${params.id}`);
-      if (!res.ok) return setError('Recipe not found!');
-      const data = await res.json();
-      setRecipe(data);
+      try {
+        setError(null);
+        const res = await fetch(
+          `http://localhost:8000/api/recipes/${params.id}`,
+        );
+        if (!res.ok) return setError('Recipe not found!');
+        setRecipe(await res.json());
+      } catch {
+        setError('Something went wrong!');
+      }
     };
 
     fetchData();
-  }, []);
+  }, [params.id]);
 
   if (error)
     return (
@@ -38,7 +43,7 @@ export default function RecipePage() {
     <main className="recipe-page">
       <div className="recipe-info">
         <div className="recipe-image">
-          <img src={recipe.image} />
+          <img src={recipe.image} alt={recipe.title} />
         </div>
         <p className="recipe-title">{recipe.title}</p>
 
@@ -60,7 +65,7 @@ export default function RecipePage() {
         <div className="ingredients">
           <ol>
             {recipe.ingredients.map((i) => (
-              <li>{`${i.name} ${i.amount}${i.unit}`}</li>
+              <li key={i.name}>{`${i.name} ${i.amount}${i.unit}`}</li>
             ))}
           </ol>
         </div>
@@ -69,12 +74,12 @@ export default function RecipePage() {
       <div className="recipe-steps">
         <h2>Recipe:</h2>
         {recipe.steps.map((s, index) => (
-          <div className="step">
+          <div className="step" key={index}>
             <div className="text-section">
               <p className="index">{index + 1}.</p>
               <p className="text">{s.text}</p>
             </div>
-            {s.image ? <img src={s.image} /> : null}
+            {s.image ? <img src={s.image} alt="" /> : null}
           </div>
         ))}
       </div>

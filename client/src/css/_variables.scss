@@ -1,0 +1,9 @@
+:root {
+  --red: #cd400b;
+  --yellow: #d99b06;
+  --green: #2e9a71;
+  --beige: #ede0cb;
+  --dark-beige: #{'hsl(from var(--beige) calc(h - 1) s calc(l - 3))'};
+  --white: #f7f4ef;
+  --border-radius: 12px;
+}

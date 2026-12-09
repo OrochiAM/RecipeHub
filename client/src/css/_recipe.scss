@@ -1,0 +1,148 @@
+.recipe-page {
+  display: flex;
+  justify-content: space-between;
+
+  .recipe-info {
+    width: 35%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+
+    .recipe-image {
+      width: 100%;
+      padding: 1.5em;
+
+      border-radius: var(--border-radius);
+      background-color: var(--beige);
+
+      img {
+        width: 100%;
+        height: 100%;
+
+        border-radius: calc(var(--border-radius) - var(--border-radius) / 2);
+
+        object-fit: cover;
+      }
+    }
+
+    .recipe-title {
+      font-family: 'Funnel Display';
+      font-weight: 500;
+      font-size: 30px;
+    }
+
+    .stars-time {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .recipe-description {
+      text-align: justify;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5em;
+
+      .tag {
+        padding: 0.5em 0.8em;
+
+        display: flex;
+        gap: 0.5em;
+
+        border-radius: var(--border-radius);
+        background-color: var(--beige);
+
+        cursor: pointer;
+
+        transition-duration: 0.2s;
+
+        &:hover {
+          background-color: var(--dark-beige);
+        }
+
+        img {
+          width: 20px;
+        }
+      }
+    }
+  }
+
+  .recipe-steps {
+    width: 60%;
+    padding: 3em 5em;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+
+    border-radius: var(--border-radius);
+    background-color: var(--beige);
+
+    h2 {
+      font-size: 30px;
+    }
+
+    .step {
+      .text-section {
+        display: flex;
+        gap: 1em;
+
+        .index {
+          width: 45px;
+          height: 45px;
+
+          padding-left: 0.2em;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          font-family: 'Funnel Display';
+          font-size: 20px;
+          text-align: center;
+          font-weight: 500;
+
+          border-radius: var(--border-radius);
+          background-color: var(--yellow);
+        }
+
+        .text {
+          width: calc(100% - 45px - 1em);
+          margin-top: 12px;
+
+          text-align: justify;
+        }
+      }
+
+      img {
+        width: 70%;
+
+        margin-top: 1em;
+        margin-left: calc(45px + 1em);
+
+        border-radius: var(--border-radius);
+      }
+    }
+  }
+
+  @media (width < 750px) {
+    flex-direction: column;
+    gap: 2em;
+
+    .recipe-info {
+      width: 100%;
+    }
+
+    .recipe-steps {
+      width: 100%;
+    }
+  }
+
+  @media (width < 900px) {
+    .recipe-steps {
+      padding: 2em;
+    }
+  }
+}

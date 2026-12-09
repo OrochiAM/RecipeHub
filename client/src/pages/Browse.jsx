@@ -7,10 +7,12 @@ export default function Browse() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const res = await fetch('http://localhost:8000/api/recipes');
-      const data = await res.json();
-      console.log(data);
-      setRecipes(data);
+      try {
+        const res = await fetch('http://localhost:8000/api/recipes');
+        setRecipes(await res.json());
+      } catch (e) {
+        console.error(e);
+      }
     };
 
     fetchData();
@@ -21,7 +23,7 @@ export default function Browse() {
       <h1>BROWSE PAGE</h1>
       <section className="card-container">
         {recipes.map((r) => (
-          <NavLink to={`${r.id}`}>
+          <NavLink key={r.id} to={`/recipes/${r.id}`}>
             <Card recipe={r} />
           </NavLink>
         ))}
