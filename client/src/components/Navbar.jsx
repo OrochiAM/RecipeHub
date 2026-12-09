@@ -31,6 +31,15 @@ export default function Navbar() {
               Browse
             </NavLink>
           </li>
+          <li>
+            <NavLink
+              end
+              to="/publish"
+              className={({ isActive }) => (isActive ? 'active' : null)}
+            >
+              Publish Recipe
+            </NavLink>
+          </li>
         </ul>
       </nav>
     </header>

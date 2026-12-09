@@ -48,7 +48,8 @@ body:has(.home-page) {
 }
 
 body:has(.browse-page),
-body:has(.recipe-page) {
+body:has(.recipe-page),
+body:has(.publish-page) {
   background-color: var(--white);
   overflow-y: scroll;
   background-size: 50px 50px;
@@ -136,6 +137,42 @@ body:has(.recipe-page) {
 .card .time-author {
   display: flex;
   justify-content: space-between;
+}
+
+.slider-time {
+  anchor-scope: --thumb;
+}
+.slider-time .time {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+  width: 400px;
+  background: none;
+}
+.slider-time .time::-webkit-slider-runnable-track {
+  height: 3px;
+  background-image: linear-gradient(to right, transparent 20px, #000 20px, #000 calc(100% - 20px), transparent calc(100% - 20px));
+}
+.slider-time .time::-webkit-slider-thumb {
+  content: "ALO";
+  anchor-name: --thumb;
+  -webkit-appearance: none;
+          appearance: none;
+  width: 40px;
+  height: 40px;
+  background-image: url("../assets/tags/clock.svg");
+  background-size: cover;
+  margin-top: -17px;
+  cursor: grab;
+}
+.slider-time .time::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+.slider-time output {
+  position: absolute;
+  position-anchor: --thumb;
+  position-area: bottom;
+  margin-bottom: 8px;
 }
 
 .home-page {
