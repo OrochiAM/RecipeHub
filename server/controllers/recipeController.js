@@ -1,6 +1,7 @@
 import recipes from '../data/recipes.js';
 
 export const getRecipes = (req, res) => {
+  console.log(`REQUESTED ALL RECIPES.`);
   res.json(recipes);
 };
 
