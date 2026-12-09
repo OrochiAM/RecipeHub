@@ -6,4 +6,7 @@
   --dark-beige: #{'hsl(from var(--beige) calc(h - 1) s calc(l - 3))'};
   --white: #f7f4ef;
   --border-radius: 12px;
+  --checkered-background:
+    linear-gradient(to top, #cd400b11 1px, transparent 1px),
+    linear-gradient(to right, #cd400b11 1px, transparent 1px);
 }

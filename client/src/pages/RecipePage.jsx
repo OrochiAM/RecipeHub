@@ -48,8 +48,8 @@ export default function RecipePage() {
         <p className="recipe-title">{recipe.title}</p>
 
         <div className="stars-time">
-          <Stars rating={recipe.rating} />
           <p>{hourFormatString(recipe.totalMinutes)}</p>
+          <Stars rating={recipe.rating} />
         </div>
 
         <div className="tags">

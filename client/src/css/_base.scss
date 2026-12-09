@@ -39,9 +39,7 @@ body:has(.recipe-page) {
   overflow-y: scroll;
 
   background-size: 50px 50px;
-  background-image:
-    linear-gradient(to top, #cd400b11 1px, transparent 1px),
-    linear-gradient(to right, #cd400b11 1px, transparent 1px);
+  background-image: var(--checkered-background);
 }
 
 .navbar {

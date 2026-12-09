@@ -4,6 +4,8 @@ export default function Home() {
       <header>
         <h1>Dinner Was Never Easier</h1>
       </header>
+      <section className="red"></section>
+      <section className="not-red"></section>
     </main>
   );
 }
