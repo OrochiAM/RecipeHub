@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import Card from '../components/Card';
 import Stars from '../components/Stars';
 import { hourFormatString } from '../utils/format';
+import Tags from '../components/Tags';
 
 export default function RecipePage() {
   const [recipe, setRecipe] = useState(null);
@@ -46,23 +47,20 @@ export default function RecipePage() {
           <p>{hourFormatString(recipe.totalMinutes)}</p>
         </div>
 
-        <p className="recipe-description">{recipe.description}</p>
-
         <div className="tags">
-          <h2>TAGS:</h2>
-          <h2>{recipe.difficulty}</h2>
-          {recipe.tags.map((t) => (
-            <h2>{t}</h2>
-          ))}
+          <Tags
+            tags={[recipe.difficulty, ...recipe.tags]}
+            variation="with-text"
+          />
         </div>
 
+        <p className="recipe-description">{recipe.description}</p>
+
+        <h2>INGREDIENTS:</h2>
         <div className="ingredients">
-          <h2>INGREDIENTS:</h2>
           <ol>
             {recipe.ingredients.map((i) => (
-              <li>
-                <h2>{`${i.name} ${i.amount}${i.unit}`}</h2>
-              </li>
+              <li>{`${i.name} ${i.amount}${i.unit}`}</li>
             ))}
           </ol>
         </div>

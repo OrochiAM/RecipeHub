@@ -4,6 +4,7 @@
   --yellow: #d99b06;
   --green: #2e9a71;
   --beige: #ede0cb;
+  --dark-beige: hsl(from var(--beige) calc(h - 1) s calc(l - 3));
   --white: #f7f4ef;
   --border-radius: 12px;
 }
@@ -57,10 +58,20 @@ a {
 .navbar nav li a:hover {
   color: var(--red);
 }
+@media (width < 750px) {
+  .navbar {
+    padding: 1em;
+  }
+}
 
 main {
   padding: 1em 4em;
   padding-bottom: 3em;
+}
+@media (width < 750px) {
+  main {
+    padding: 1em;
+  }
 }
 
 body:has(.home-page) {
@@ -92,12 +103,16 @@ body:has(.recipe-page) {
 }
 
 .card {
-  margin-top: 1em;
   width: 300px;
+  margin-top: 1em;
   padding: 1.5em;
   border-radius: var(--border-radius);
   background-color: var(--beige);
   cursor: pointer;
+  transition-duration: 0.2s;
+}
+.card:hover {
+  background-color: var(--dark-beige);
 }
 .card .tags-rating {
   display: flex;
@@ -137,13 +152,13 @@ body:has(.recipe-page) {
   justify-content: space-between;
 }
 .recipe-page .recipe-info {
-  width: 550px;
+  width: 35%;
   display: flex;
   flex-direction: column;
-  gap: 0.5em;
+  gap: 1em;
 }
 .recipe-page .recipe-info .recipe-image {
-  width: inherit;
+  width: 100%;
   padding: 1.5em;
   border-radius: var(--border-radius);
   background-color: var(--beige);
@@ -167,8 +182,28 @@ body:has(.recipe-page) {
 .recipe-page .recipe-info .recipe-description {
   text-align: justify;
 }
+.recipe-page .recipe-info .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.recipe-page .recipe-info .tags .tag {
+  padding: 0.5em 0.8em;
+  display: flex;
+  gap: 0.5em;
+  border-radius: var(--border-radius);
+  background-color: var(--beige);
+  cursor: pointer;
+  transition-duration: 0.2s;
+}
+.recipe-page .recipe-info .tags .tag:hover {
+  background-color: var(--dark-beige);
+}
+.recipe-page .recipe-info .tags .tag img {
+  width: 20px;
+}
 .recipe-page .recipe-steps {
-  width: 800px;
+  width: 60%;
   padding: 3em 5em;
   display: flex;
   flex-direction: column;
@@ -203,8 +238,25 @@ body:has(.recipe-page) {
   text-align: justify;
 }
 .recipe-page .recipe-steps .step img {
-  width: 450px;
+  width: 70%;
   margin-top: 1em;
   margin-left: calc(45px + 1em);
   border-radius: var(--border-radius);
+}
+@media (width < 750px) {
+  .recipe-page {
+    flex-direction: column;
+    gap: 2em;
+  }
+  .recipe-page .recipe-info {
+    width: 100%;
+  }
+  .recipe-page .recipe-steps {
+    width: 100%;
+  }
+}
+@media (width < 900px) {
+  .recipe-page .recipe-steps {
+    padding: 2em;
+  }
 }/*# sourceMappingURL=style.css.map */
