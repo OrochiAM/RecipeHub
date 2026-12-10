@@ -3,6 +3,9 @@
   --yellow: #d99b06;
   --green: #2e9a71;
   --beige: #ede0cb;
+  --dark-red: #{'hsl(from var(--red) calc(h - 2) s calc(l - 2.5))'};
+  --dark-green: #{'hsl(from var(--green) calc(h - 2) s calc(l - 2.5))'};
+  --dark-yellow: #{'hsl(from var(--yellow) calc(h - 2) s calc(l - 2.5))'};
   --dark-beige: #{'hsl(from var(--beige) calc(h - 2) s calc(l - 2.5))'};
   --white: #f7f4ef;
   --border-radius: 12px;

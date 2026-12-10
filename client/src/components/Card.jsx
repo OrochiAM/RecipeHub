@@ -1,6 +1,9 @@
 import Tags from './Tags';
 import Stars from './Stars';
 import { hourFormatString } from '../utils/format';
+
+import ClockImg from '../assets/tags/clock.svg';
+
 export default function Card({ recipe }) {
   return (
     <div className="card">
@@ -13,7 +16,10 @@ export default function Card({ recipe }) {
         {recipe.title}
       </p>
       <div className="time-author">
-        <p>{hourFormatString(recipe.totalMinutes)}</p>
+        <div className="recipe-time">
+          <img src={ClockImg} alt="" />
+          <p>{hourFormatString(recipe.totalMinutes)}</p>
+        </div>
         <p>by {recipe.author}</p>
       </div>
     </div>

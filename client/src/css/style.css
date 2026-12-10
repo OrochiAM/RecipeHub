@@ -4,6 +4,9 @@
   --yellow: #d99b06;
   --green: #2e9a71;
   --beige: #ede0cb;
+  --dark-red: hsl(from var(--red) calc(h - 2) s calc(l - 2.5));
+  --dark-green: hsl(from var(--green) calc(h - 2) s calc(l - 2.5));
+  --dark-yellow: hsl(from var(--yellow) calc(h - 2) s calc(l - 2.5));
   --dark-beige: hsl(from var(--beige) calc(h - 2) s calc(l - 2.5));
   --white: #f7f4ef;
   --border-radius: 12px;
@@ -23,13 +26,19 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+button {
   font-family: "Funnel Display";
 }
 
 a {
   text-decoration: none;
   color: #000;
+}
+
+button {
+  cursor: pointer;
+  transition-duration: 0.2s;
 }
 
 main {
@@ -149,8 +158,19 @@ body:has(.publish-page) {
   display: flex;
   justify-content: space-between;
 }
+.card .time-author .recipe-time {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.card .time-author .recipe-time img {
+  width: 20px;
+}
 
 .slider-time {
+  height: 40px;
+  margin-bottom: 18px;
+  display: flex;
   anchor-scope: --thumb;
 }
 .slider-time .time {
@@ -187,7 +207,7 @@ body:has(.publish-page) {
   position: absolute;
   position-anchor: --thumb;
   position-area: bottom;
-  margin-bottom: 8px;
+  font-family: "Elms Sans";
   font-size: 18px;
 }
 
@@ -345,6 +365,135 @@ body:has(.publish-page) {
 
 .publish-page {
   display: flex;
+  justify-content: space-between;
+  gap: 3em;
+}
+.publish-page .general-info,
+.publish-page .other-info {
+  width: 21%;
+}
+.publish-page .general-info,
+.publish-page .other-info,
+.publish-page .preparation-info {
+  display: flex;
   flex-direction: column;
-  gap: 2em;
+  gap: 1.5em;
+}
+.publish-page .preparation-info {
+  width: 50%;
+}
+.publish-page .preparation-info .ingredients {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .ingredient-input {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  width: 100%;
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .ingredient-input .input-label {
+  width: 20%;
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .ingredient-input .input-label input {
+  padding: 0.6em 1em;
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .ingredient-input .input-label:last-child {
+  width: 60%;
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete .buttons {
+  display: flex;
+  gap: 0.5em;
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button {
+  width: 40px;
+  height: 40px;
+  color: var(--white);
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: 800;
+  font-size: 16px;
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.delete {
+  background-color: var(--red);
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.delete:hover {
+  background-color: var(--dark-red);
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.up {
+  background-color: var(--green);
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.up:hover {
+  background-color: var(--dark-green);
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.down {
+  background-color: var(--yellow);
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.down:hover {
+  background-color: var(--dark-yellow);
+}
+.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button:disabled, .publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button:hover:disabled {
+  background-color: #bebebe;
+  color: #4b4b4b;
+  cursor: not-allowed;
+}
+.publish-page .preparation-info .ingredients .add-ingredient {
+  padding: 1em;
+  color: var(--white);
+  background-color: var(--green);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 20px;
+  font-weight: 500;
+}
+.publish-page .preparation-info .ingredients .add-ingredient:hover {
+  background-color: var(--dark-green);
+}
+
+.input-label {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  font-family: "Funnel Display";
+  font-size: 19px;
+  cursor: pointer;
+}
+.input-label input[type=text],
+.input-label input[type=number],
+.input-label textarea {
+  padding: 1em;
+  font-family: "Elms Sans";
+  font-size: 16px;
+  background-color: var(--beige);
+  border-radius: var(--border-radius);
+  border: none;
+}
+.input-label textarea {
+  resize: none;
+  field-sizing: content;
+  width: 100%;
+  min-height: 10lh;
+}
+
+@media (width < 1000px) {
+  .publish-page {
+    flex-direction: column;
+  }
+  .publish-page .general-info,
+  .publish-page .other-info,
+  .publish-page .preparation-info {
+    width: 100%;
+  }
 }/*# sourceMappingURL=style.css.map */

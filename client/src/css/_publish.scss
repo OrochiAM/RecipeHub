@@ -1,5 +1,167 @@
 .publish-page {
   display: flex;
+  justify-content: space-between;
+  gap: 3em;
+
+  .general-info,
+  .other-info {
+    width: 21%;
+  }
+
+  .general-info,
+  .other-info,
+  .preparation-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.5em;
+  }
+
+  .preparation-info {
+    width: 50%;
+
+    .ingredients {
+      display: flex;
+      flex-direction: column;
+      gap: 1em;
+
+      .ingredient-input-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+
+        .ingredient-input {
+          display: flex;
+          justify-content: space-between;
+          gap: 0.5em;
+          width: 100%;
+
+          .input-label {
+            width: 20%;
+
+            input {
+              padding: 0.6em 1em;
+            }
+
+            &:last-child {
+              width: 60%;
+            }
+          }
+        }
+
+        .number-delete {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          .buttons {
+            display: flex;
+            gap: 0.5em;
+          }
+
+          button {
+            width: 40px;
+            height: 40px;
+
+            color: var(--white);
+
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 800;
+            font-size: 16px;
+
+            &.delete {
+              background-color: var(--red);
+            }
+
+            &.delete:hover {
+              background-color: var(--dark-red);
+            }
+
+            &.up {
+              background-color: var(--green);
+            }
+
+            &.up:hover {
+              background-color: var(--dark-green);
+            }
+
+            &.down {
+              background-color: var(--yellow);
+            }
+
+            &.down:hover {
+              background-color: var(--dark-yellow);
+            }
+
+            &:disabled,
+            &:hover:disabled {
+              background-color: #bebebe;
+              color: #4b4b4b;
+              cursor: not-allowed;
+            }
+          }
+        }
+      }
+
+      .add-ingredient {
+        padding: 1em;
+
+        color: var(--white);
+        background-color: var(--green);
+        border: none;
+        border-radius: var(--border-radius);
+        font-size: 20px;
+        font-weight: 500;
+
+        &:hover {
+          background-color: var(--dark-green);
+        }
+      }
+    }
+  }
+}
+
+.input-label {
+  width: 100%;
+
+  display: flex;
   flex-direction: column;
-  gap: 2em;
+  gap: 0.4em;
+
+  font-family: 'Funnel Display';
+  font-size: 19px;
+  cursor: pointer;
+
+  input[type='text'],
+  input[type='number'],
+  textarea {
+    padding: 1em;
+
+    font-family: 'Elms Sans';
+    font-size: 16px;
+    background-color: var(--beige);
+    border-radius: var(--border-radius);
+    border: none;
+  }
+
+  textarea {
+    resize: none;
+    field-sizing: content;
+    width: 100%;
+
+    min-height: 10lh;
+  }
+}
+
+@media (width < 1000px) {
+  .publish-page {
+    flex-direction: column;
+
+    .general-info,
+    .other-info,
+    .preparation-info {
+      width: 100%;
+    }
+  }
 }

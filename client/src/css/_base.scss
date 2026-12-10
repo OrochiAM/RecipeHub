@@ -9,13 +9,19 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+button {
   font-family: 'Funnel Display';
 }
 
 a {
   text-decoration: none;
   color: #000;
+}
+
+button {
+  cursor: pointer;
+  transition-duration: 0.2s;
 }
 
 main {
@@ -155,10 +161,24 @@ body:has(.publish-page) {
   .time-author {
     display: flex;
     justify-content: space-between;
+
+    .recipe-time {
+      display: flex;
+      align-items: center;
+      gap: 0.3em;
+
+      img {
+        width: 20px;
+      }
+    }
   }
 }
 
 .slider-time {
+  height: 40px;
+  margin-bottom: 18px;
+
+  display: flex;
   anchor-scope: --thumb;
 
   .time {
@@ -202,8 +222,8 @@ body:has(.publish-page) {
     position: absolute;
     position-anchor: --thumb;
     position-area: bottom;
-    margin-bottom: 8px;
 
+    font-family: 'Elms Sans';
     font-size: 18px;
   }
 }

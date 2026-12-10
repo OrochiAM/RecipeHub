@@ -65,7 +65,7 @@ export default function RecipePage() {
         <div className="ingredients">
           <ol>
             {recipe.ingredients.map((i) => (
-              <li key={i.name}>{`${i.name} ${i.amount}${i.unit}`}</li>
+              <li key={i.name}>{`${i.name} ${i.amount} ${i.unit}`}</li>
             ))}
           </ol>
         </div>
