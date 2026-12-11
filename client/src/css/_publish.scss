@@ -20,16 +20,87 @@
   .preparation-info {
     width: 50%;
 
+    .number-delete {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .buttons {
+        display: flex;
+        gap: 0.5em;
+      }
+
+      button {
+        width: 40px;
+        height: 40px;
+
+        color: var(--white);
+
+        border: none;
+        border-radius: var(--border-radius);
+        font-weight: 800;
+        font-size: 16px;
+
+        &.delete {
+          background-color: var(--red);
+        }
+
+        &.delete:hover {
+          background-color: var(--dark-red);
+        }
+
+        &.up {
+          background-color: var(--green);
+        }
+
+        &.up:hover {
+          background-color: var(--dark-green);
+        }
+
+        &.down {
+          background-color: var(--yellow);
+        }
+
+        &.down:hover {
+          background-color: var(--dark-yellow);
+        }
+
+        &:disabled,
+        &:hover:disabled {
+          background-color: #bebebe;
+          color: #4b4b4b;
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    .add-ingredient,
+    .add-step {
+      padding: 1em;
+
+      color: var(--white);
+      border: none;
+      border-radius: var(--border-radius);
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .steps,
     .ingredients {
       display: flex;
       flex-direction: column;
       gap: 1em;
 
-      .ingredient-input-container {
+      .ingredient-input-container,
+      .step-input-container {
         display: flex;
         flex-direction: column;
         gap: 0.5em;
+      }
+    }
 
+    .ingredients {
+      .ingredient-input-container {
         .ingredient-input {
           display: flex;
           justify-content: space-between;
@@ -48,74 +119,30 @@
             }
           }
         }
+      }
 
-        .number-delete {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
+      .add-ingredient {
+        background-color: var(--green);
 
-          .buttons {
-            display: flex;
-            gap: 0.5em;
-          }
-
-          button {
-            width: 40px;
-            height: 40px;
-
-            color: var(--white);
-
-            border: none;
-            border-radius: var(--border-radius);
-            font-weight: 800;
-            font-size: 16px;
-
-            &.delete {
-              background-color: var(--red);
-            }
-
-            &.delete:hover {
-              background-color: var(--dark-red);
-            }
-
-            &.up {
-              background-color: var(--green);
-            }
-
-            &.up:hover {
-              background-color: var(--dark-green);
-            }
-
-            &.down {
-              background-color: var(--yellow);
-            }
-
-            &.down:hover {
-              background-color: var(--dark-yellow);
-            }
-
-            &:disabled,
-            &:hover:disabled {
-              background-color: #bebebe;
-              color: #4b4b4b;
-              cursor: not-allowed;
-            }
+        &:hover {
+          background-color: var(--dark-green);
+        }
+      }
+    }
+    .steps {
+      .step-input-container {
+        .input-label {
+          textarea {
+            min-height: 5lh;
           }
         }
       }
 
-      .add-ingredient {
-        padding: 1em;
-
-        color: var(--white);
-        background-color: var(--green);
-        border: none;
-        border-radius: var(--border-radius);
-        font-size: 20px;
-        font-weight: 500;
+      .add-step {
+        background-color: var(--yellow);
 
         &:hover {
-          background-color: var(--dark-green);
+          background-color: var(--dark-yellow);
         }
       }
     }

@@ -1,42 +1,19 @@
 import { useState } from 'react';
 import { hourFormatString } from '../utils/format';
 import IngredientInput from '../components/IngredientInput';
+import StepInput from '../components/StepInput';
+import useList from '../hooks/useList';
+
+const newIngredient = () => ({ amount: '', unit: '', name: '' });
+const newStep = () => ({ text: '' });
 
 export default function PublishRecipe() {
   const [time, setTime] = useState(0);
+  const ingredients = useList(newIngredient);
+  const steps = useList(newStep);
 
   const handleTimeInput = (e) => {
-    setTime(e.target.value);
-  };
-
-  const newIngredient = () => ({
-    amount: '',
-    unit: '',
-    name: '',
-  });
-
-  const [ingredients, setIngredients] = useState([newIngredient()]);
-
-  const addIngredient = () =>
-    setIngredients((prev) => [...prev, newIngredient()]);
-
-  const removeIngredient = (index) =>
-    setIngredients((prev) => prev.filter((_, i) => i !== index));
-
-  const updateIngredient = (index, field, value) =>
-    setIngredients((prev) =>
-      prev.map((ing, i) => (i === index ? { ...ing, [field]: value } : ing)),
-    );
-
-  const moveIngredient = (id, way) => {
-    setIngredients((prev) => {
-      const target = way === 'up' ? id - 1 : id + 1;
-      if (target < 0 || target >= prev.length) return prev;
-
-      const next = [...prev];
-      [next[id], next[target]] = [next[target], next[id]];
-      return next;
-    });
+    setTime(Number(e.target.value));
   };
 
   return (
@@ -49,7 +26,7 @@ export default function PublishRecipe() {
             type="text"
             name="title"
             id="title"
-            placeholder="e.g. Chicken WIngs..."
+            placeholder="e.g. Chicken Wings..."
           />
         </label>
 
@@ -65,29 +42,49 @@ export default function PublishRecipe() {
 
       <section className="preparation-info">
         <h2>Preparation.</h2>
+
         <h3>Ingredients:</h3>
         <div className="ingredients">
-          {ingredients.map((ingredient, index) => (
+          {ingredients.items.map((ingredient, index) => (
             <IngredientInput
               key={ingredient.id}
               index={index}
               ingredient={ingredient}
               isFirst={index === 0}
-              isLast={index === ingredients.length - 1}
-              updateIngredient={updateIngredient}
-              removeIngredient={removeIngredient}
-              moveIngredient={moveIngredient}
+              isLast={index === ingredients.items.length - 1}
+              updateIngredient={ingredients.update}
+              removeIngredient={ingredients.remove}
+              moveIngredient={ingredients.move}
             />
           ))}
-          <button className="add-ingredient" onClick={addIngredient}>
+          <button className="add-ingredient" onClick={ingredients.add}>
             Add Ingredient
+          </button>
+        </div>
+
+        <h3>Steps:</h3>
+        <div className="steps">
+          {steps.items.map((step, index) => (
+            <StepInput
+              key={step.id}
+              index={index}
+              step={step}
+              isFirst={index === 0}
+              isLast={index === steps.items.length - 1}
+              updateStep={steps.update}
+              removeStep={steps.remove}
+              moveStep={steps.move}
+            />
+          ))}
+          <button className="add-step" onClick={steps.add}>
+            Add Step
           </button>
         </div>
       </section>
 
       <section className="other-info">
         <h2>Other.</h2>
-        <label htmlFor="range" className="input-label">
+        <label htmlFor="time" className="input-label">
           Time:
           <div className="slider-time">
             <input
@@ -100,7 +97,7 @@ export default function PublishRecipe() {
               value={time}
               onChange={handleTimeInput}
             />
-            <output id="out" for="time">
+            <output id="out" htmlFor="time">
               {hourFormatString(time)}
             </output>
           </div>

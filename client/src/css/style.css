@@ -382,12 +382,66 @@ body:has(.publish-page) {
 .publish-page .preparation-info {
   width: 50%;
 }
+.publish-page .preparation-info .number-delete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.publish-page .preparation-info .number-delete .buttons {
+  display: flex;
+  gap: 0.5em;
+}
+.publish-page .preparation-info .number-delete button {
+  width: 40px;
+  height: 40px;
+  color: var(--white);
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: 800;
+  font-size: 16px;
+}
+.publish-page .preparation-info .number-delete button.delete {
+  background-color: var(--red);
+}
+.publish-page .preparation-info .number-delete button.delete:hover {
+  background-color: var(--dark-red);
+}
+.publish-page .preparation-info .number-delete button.up {
+  background-color: var(--green);
+}
+.publish-page .preparation-info .number-delete button.up:hover {
+  background-color: var(--dark-green);
+}
+.publish-page .preparation-info .number-delete button.down {
+  background-color: var(--yellow);
+}
+.publish-page .preparation-info .number-delete button.down:hover {
+  background-color: var(--dark-yellow);
+}
+.publish-page .preparation-info .number-delete button:disabled, .publish-page .preparation-info .number-delete button:hover:disabled {
+  background-color: #bebebe;
+  color: #4b4b4b;
+  cursor: not-allowed;
+}
+.publish-page .preparation-info .add-ingredient,
+.publish-page .preparation-info .add-step {
+  padding: 1em;
+  color: var(--white);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 20px;
+  font-weight: 500;
+}
+.publish-page .preparation-info .steps,
 .publish-page .preparation-info .ingredients {
   display: flex;
   flex-direction: column;
   gap: 1em;
 }
-.publish-page .preparation-info .ingredients .ingredient-input-container {
+.publish-page .preparation-info .steps .ingredient-input-container,
+.publish-page .preparation-info .steps .step-input-container,
+.publish-page .preparation-info .ingredients .ingredient-input-container,
+.publish-page .preparation-info .ingredients .step-input-container {
   display: flex;
   flex-direction: column;
   gap: 0.5em;
@@ -407,58 +461,20 @@ body:has(.publish-page) {
 .publish-page .preparation-info .ingredients .ingredient-input-container .ingredient-input .input-label:last-child {
   width: 60%;
 }
-.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete .buttons {
-  display: flex;
-  gap: 0.5em;
-}
-.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button {
-  width: 40px;
-  height: 40px;
-  color: var(--white);
-  border: none;
-  border-radius: var(--border-radius);
-  font-weight: 800;
-  font-size: 16px;
-}
-.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.delete {
-  background-color: var(--red);
-}
-.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.delete:hover {
-  background-color: var(--dark-red);
-}
-.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.up {
-  background-color: var(--green);
-}
-.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.up:hover {
-  background-color: var(--dark-green);
-}
-.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.down {
-  background-color: var(--yellow);
-}
-.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button.down:hover {
-  background-color: var(--dark-yellow);
-}
-.publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button:disabled, .publish-page .preparation-info .ingredients .ingredient-input-container .number-delete button:hover:disabled {
-  background-color: #bebebe;
-  color: #4b4b4b;
-  cursor: not-allowed;
-}
 .publish-page .preparation-info .ingredients .add-ingredient {
-  padding: 1em;
-  color: var(--white);
   background-color: var(--green);
-  border: none;
-  border-radius: var(--border-radius);
-  font-size: 20px;
-  font-weight: 500;
 }
 .publish-page .preparation-info .ingredients .add-ingredient:hover {
   background-color: var(--dark-green);
+}
+.publish-page .preparation-info .steps .step-input-container .input-label textarea {
+  min-height: 5lh;
+}
+.publish-page .preparation-info .steps .add-step {
+  background-color: var(--yellow);
+}
+.publish-page .preparation-info .steps .add-step:hover {
+  background-color: var(--dark-yellow);
 }
 
 .input-label {
