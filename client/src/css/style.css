@@ -115,7 +115,6 @@ body:has(.publish-page) {
 
 .card {
   width: 300px;
-  margin-top: 1em;
   padding: 1.5em;
   border-radius: var(--border-radius);
   background-color: var(--beige);
@@ -236,17 +235,22 @@ body:has(.publish-page) {
 
 .browse-page {
   padding-bottom: 4em;
+  display: flex;
+  justify-content: space-between;
 }
 .browse-page h1 {
   text-align: center;
   margin: 0.5em 0;
 }
-
-.card-container {
+.browse-page .filtes {
+  width: 30%;
+}
+.browse-page .card-container {
+  width: 70%;
   display: grid;
   gap: 2em;
   grid-template-columns: repeat(auto-fill, minmax(300px, max-content));
-  justify-content: center;
+  justify-content: start;
 }
 
 .recipe-page {

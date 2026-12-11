@@ -20,7 +20,10 @@ export default function Browse() {
 
   return (
     <main className="browse-page">
-      <h1>BROWSE PAGE</h1>
+      <div className="filters">
+        <input type="text" />
+      </div>
+
       <section className="card-container">
         {recipes.map((r) => (
           <NavLink key={r.id} to={`/recipes/${r.id}`}>
