@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom';
 
 export default function Browse() {
   const [recipes, setRecipes] = useState([]);
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     const fetchData = async () => {
@@ -18,19 +19,43 @@ export default function Browse() {
     fetchData();
   }, []);
 
+  const filteredRecipes = recipes.filter((r) =>
+    r.title.toLowerCase().includes(search.trim().toLowerCase()),
+  );
+
   return (
     <main className="browse-page">
       <div className="filters">
         <input type="text" />
       </div>
 
-      <section className="card-container">
-        {recipes.map((r) => (
-          <NavLink key={r.id} to={`/recipes/${r.id}`}>
-            <Card recipe={r} />
-          </NavLink>
-        ))}
-      </section>
+      <div className="search-cards">
+        <div className="search-bar">
+          <label className="input-label">
+            Search:
+            <input
+              type="text"
+              placeholder="e.g. Chicken Wings"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </label>
+          <button>S</button>
+        </div>
+        <section
+          className="card-container"
+          style={{
+            justifyContent:
+              filteredRecipes.length < 4 ? 'start' : 'space-between',
+          }}
+        >
+          {filteredRecipes.map((r) => (
+            <NavLink key={r.id} to={`/recipes/${r.id}`}>
+              <Card recipe={r} />
+            </NavLink>
+          ))}
+        </section>
+      </div>
     </main>
   );
 }
