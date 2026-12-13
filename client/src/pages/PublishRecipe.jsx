@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { hourFormatString } from '../utils/format';
 import IngredientInput from '../components/IngredientInput';
 import StepInput from '../components/StepInput';
 import useList from '../hooks/useList';
+import TimeInput from '../components/TimeInput';
 
 const newIngredient = () => ({ amount: '', unit: '', name: '' });
 const newStep = () => ({ text: '' });
@@ -11,10 +11,6 @@ export default function PublishRecipe() {
   const [time, setTime] = useState(0);
   const ingredients = useList(newIngredient);
   const steps = useList(newStep);
-
-  const handleTimeInput = (e) => {
-    setTime(Number(e.target.value));
-  };
 
   return (
     <main className="publish-page">
@@ -84,24 +80,7 @@ export default function PublishRecipe() {
 
       <section className="other-info">
         <h2>Other.</h2>
-        <label htmlFor="time" className="input-label">
-          Time:
-          <div className="slider-time">
-            <input
-              type="range"
-              name="time"
-              id="time"
-              step="15"
-              max="300"
-              className="time"
-              value={time}
-              onChange={handleTimeInput}
-            />
-            <output id="out" htmlFor="time">
-              {hourFormatString(time)}
-            </output>
-          </div>
-        </label>
+        <TimeInput time={time} setTime={setTime} />
       </section>
     </main>
   );

@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import Card from '../components/Card';
 import { NavLink } from 'react-router-dom';
+import TimeInput from '../components/TimeInput';
 
 export default function Browse() {
   const [recipes, setRecipes] = useState([]);
   const [search, setSearch] = useState('');
+  const [time, setTime] = useState(0);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -19,14 +21,14 @@ export default function Browse() {
     fetchData();
   }, []);
 
-  const filteredRecipes = recipes.filter((r) =>
-    r.title.toLowerCase().includes(search.trim().toLowerCase()),
-  );
+  const filteredRecipes = recipes
+    .filter((r) => r.title.toLowerCase().includes(search.trim().toLowerCase()))
+    .filter((r) => r.totalMinutes <= time || time == 0);
 
   return (
     <main className="browse-page">
       <div className="filters">
-        <input type="text" />
+        <TimeInput time={time} setTime={setTime} max={360} />
       </div>
 
       <div className="search-cards">
@@ -42,6 +44,7 @@ export default function Browse() {
           </label>
           <button>S</button>
         </div>
+
         <section
           className="card-container"
           style={{
