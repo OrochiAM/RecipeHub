@@ -43,13 +43,14 @@ input {
 }
 
 main {
-  padding: 1em 4em;
+  padding: calc(1em + 100px) 4em;
   padding-bottom: 3em;
   min-height: calc(100vh - 100px);
 }
 @media (width < 750px) {
   main {
     padding: 1em;
+    padding-top: calc(1em + 100px);
   }
 }
 
@@ -74,6 +75,7 @@ body:has(.publish-page) {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: fixed;
 }
 .navbar .logo {
   display: flex;
@@ -137,7 +139,7 @@ body:has(.publish-page) {
   .navbar nav.shown {
     padding: 2em;
     margin-right: 1em;
-    margin-top: 1em;
+    margin-top: 5.3em;
     position: absolute;
     display: flex;
     background-color: var(--dark-beige);
@@ -326,7 +328,7 @@ footer {
 }
 .home-page header {
   height: 600px;
-  padding: 2em 4em;
+  padding: calc(2em + 100px) 4em;
 }
 .home-page .red {
   width: 100%;
@@ -355,13 +357,15 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 1em;
+  position: fixed;
 }
 .browse-page .search-cards {
-  width: 75%;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 1.5em;
   justify-content: end;
+  padding-left: 25%;
 }
 .browse-page .search-cards .search-bar {
   display: flex;
@@ -390,6 +394,7 @@ footer {
   }
   .browse-page .search-cards {
     width: 100%;
+    padding-left: 1em;
   }
   .browse-page .search-cards .card-container {
     justify-content: center;
