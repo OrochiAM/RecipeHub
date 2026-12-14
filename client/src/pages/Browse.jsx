@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import Card from '../components/Card';
 import { NavLink } from 'react-router-dom';
+
+import Card from '../components/Card';
 import TimeInput from '../components/TimeInput';
 import TagInput from '../components/TagInput';
 import Loader from '../components/Loader';
@@ -62,7 +63,6 @@ export default function Browse() {
               onChange={(e) => setSearch(e.target.value)}
             />
           </label>
-          <button>S</button>
         </div>
 
         <section

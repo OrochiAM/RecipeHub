@@ -1,4 +1,6 @@
 import icons from '../utils/tagIcons.js';
+import { initCap } from '../utils/format.js';
+
 console.log(icons);
 
 const tagsArray = Object.entries(icons);
@@ -15,8 +17,9 @@ export default function TagInput({ tags, setTags }) {
         <label className="input-label">
           <div className="tag-title">
             <img src={t[1]} alt="" />
-            {t[0]}
+            {initCap(t[0])}
           </div>
+
           <input
             type="checkbox"
             name="tag-input"

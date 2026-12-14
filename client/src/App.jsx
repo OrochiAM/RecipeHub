@@ -7,6 +7,7 @@ import RecipePage from './pages/RecipePage';
 import PublishRecipe from './pages/PublishRecipe';
 
 import './css/style.css';
+import Loader from './components/Loader';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route path="recipes" element={<Browse />} />
           <Route path="recipes/:id" element={<RecipePage />} />
           <Route path="publish" element={<PublishRecipe />} />
+          <Route path="recipes/loader" element={<Loader />} />
         </Route>
       </Routes>
     </BrowserRouter>

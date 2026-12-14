@@ -14,3 +14,10 @@ export const hourFormatString = (mins) => {
 
   return returnString;
 };
+
+export const initCap = (string) => {
+  const split = [...string];
+  split[0] = split[0].toUpperCase();
+
+  return split.join('');
+};
