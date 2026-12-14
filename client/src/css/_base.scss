@@ -19,7 +19,8 @@ a {
   color: #000;
 }
 
-button {
+button,
+input {
   cursor: pointer;
   transition-duration: 0.2s;
 }
@@ -225,5 +226,37 @@ body:has(.publish-page) {
 
     font-family: 'Elms Sans';
     font-size: 18px;
+  }
+}
+
+.tag-input {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+
+  .input-label {
+    padding: 0.6em 0.8em;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+
+    border-radius: var(--border-radius);
+
+    &:hover {
+      background-color: var(--beige);
+    }
+
+    &:has(input:checked) {
+      background-color: var(--dark-beige);
+    }
+
+    input {
+      width: 20px;
+      height: 20px;
+
+      accent-color: var(--green);
+    }
   }
 }

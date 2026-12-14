@@ -7,7 +7,6 @@ export default function TimeInput({ time, setTime, max = 300 }) {
 
   return (
     <label htmlFor="time" className="input-label">
-      Time:
       <div className="slider-time">
         <input
           type="range"

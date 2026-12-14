@@ -4,15 +4,7 @@ import AdvancedImg from '../assets/tags/advanced.svg';
 import VeganImg from '../assets/tags/vegan.svg';
 import HalalImg from '../assets/tags/halal.svg';
 import SpicyImg from '../assets/tags/spicy.svg';
-
-const icons = {
-  beginner: BeginnerImg,
-  intermediate: IntermediateImg,
-  advanced: AdvancedImg,
-  spicy: SpicyImg,
-  vegan: VeganImg,
-  halal: HalalImg,
-};
+import icons from '../utils/tagIcons.js';
 
 export default function Tags({ tags, variation }) {
   if (variation == 'with-text') {

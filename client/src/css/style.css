@@ -36,7 +36,8 @@ a {
   color: #000;
 }
 
-button {
+button,
+input {
   cursor: pointer;
   transition-duration: 0.2s;
 }
@@ -210,6 +211,31 @@ body:has(.publish-page) {
   font-size: 18px;
 }
 
+.tag-input {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.tag-input .input-label {
+  padding: 0.6em 0.8em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  border-radius: var(--border-radius);
+}
+.tag-input .input-label:hover {
+  background-color: var(--beige);
+}
+.tag-input .input-label:has(input:checked) {
+  background-color: var(--dark-beige);
+}
+.tag-input .input-label input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+
 .home-page {
   height: 200vh;
   padding: 0;
@@ -237,17 +263,14 @@ body:has(.publish-page) {
   padding-bottom: 4em;
   display: flex;
   justify-content: space-between;
+  align-items: start;
   gap: 2em;
-}
-.browse-page h1 {
-  text-align: center;
-  margin: 0.5em 0;
 }
 .browse-page .filters {
   width: 25%;
-}
-.browse-page .filters input {
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
 }
 .browse-page .search-cards {
   width: 75%;
