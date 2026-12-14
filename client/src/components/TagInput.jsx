@@ -11,11 +11,12 @@ export default function TagInput({ tags, setTags }) {
 
   return (
     <div className="tag-input">
-      Q
       {tagsArray.map((t) => (
         <label className="input-label">
-          <img src={t[1]} alt="" />
-          {t[0]}
+          <div className="tag-title">
+            <img src={t[1]} alt="" />
+            {t[0]}
+          </div>
           <input
             type="checkbox"
             name="tag-input"

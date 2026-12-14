@@ -3,8 +3,14 @@ import LogoRed from '../assets/logoRed.svg';
 import HomeIcon from '../assets/tags/home.svg';
 import SearchIcon from '../assets/tags/search.svg';
 import AddIcon from '../assets/tags/add.svg';
+import { useState } from 'react';
 
 export default function Navbar() {
+  const [shown, setShown] = useState(false);
+
+  const toggleShown = () => {
+    setShown((prev) => !prev);
+  };
   return (
     <header className="navbar">
       <NavLink to="/">
@@ -14,7 +20,11 @@ export default function Navbar() {
         </div>
       </NavLink>
 
-      <nav>
+      <button onClick={toggleShown} className={shown && 'active'}>
+        🍔
+      </button>
+
+      <nav className={shown ? 'shown' : 'not-shown'}>
         <ul>
           <li>
             <NavLink

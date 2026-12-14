@@ -3,9 +3,10 @@ import Card from '../components/Card';
 import { NavLink } from 'react-router-dom';
 import TimeInput from '../components/TimeInput';
 import TagInput from '../components/TagInput';
+import Loader from '../components/Loader';
 
 export default function Browse() {
-  const [recipes, setRecipes] = useState([]);
+  const [recipes, setRecipes] = useState(null);
   const [search, setSearch] = useState('');
   const [time, setTime] = useState(0);
   const [tags, setTags] = useState([]);
@@ -24,7 +25,7 @@ export default function Browse() {
   }, []);
 
   const filteredRecipes = recipes
-    .filter(
+    ?.filter(
       (r) =>
         r.title.toLowerCase().includes(search.trim().toLowerCase()) ||
         r.author.toLowerCase().includes(search.trim().toLowerCase()),
@@ -32,6 +33,13 @@ export default function Browse() {
     .filter((r) => r.totalMinutes <= time || time == 0)
     .filter((r) =>
       tags.every((tag) => r.tags.includes(tag) || r.difficulty === tag),
+    );
+
+  if (!recipes)
+    return (
+      <main className="recipe-page">
+        <Loader />
+      </main>
     );
 
   return (

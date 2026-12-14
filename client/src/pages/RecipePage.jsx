@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import Stars from '../components/Stars';
 import { hourFormatString } from '../utils/format';
 import Tags from '../components/Tags';
+import Loader from '../components/Loader';
 
 export default function RecipePage() {
   const [recipe, setRecipe] = useState(null);
@@ -35,7 +36,7 @@ export default function RecipePage() {
   if (!recipe)
     return (
       <main className="recipe-page">
-        <p>Loading...</p>
+        <Loader />
       </main>
     );
 

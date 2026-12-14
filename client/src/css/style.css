@@ -108,9 +108,45 @@ body:has(.publish-page) {
 .navbar nav li a:hover img {
   filter: brightness(0) saturate(100%) invert(32%) sepia(95%) saturate(994%) hue-rotate(347deg) brightness(89%) contrast(111%);
 }
+.navbar button {
+  display: none;
+  width: 50px;
+  height: 50px;
+  background-color: transparent;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 30px;
+}
 @media (width < 750px) {
   .navbar {
     padding: 1em;
+  }
+  .navbar button {
+    display: block;
+    padding-bottom: 0.3em;
+    anchor-name: --nav-button;
+  }
+  .navbar button.active {
+    background-color: var(--red);
+  }
+  .navbar nav.not-shown {
+    display: none;
+  }
+  .navbar nav.shown {
+    padding: 2em;
+    margin-right: 1em;
+    margin-top: 1em;
+    position: absolute;
+    display: flex;
+    background-color: var(--dark-beige);
+    border-radius: var(--border-radius);
+    position-anchor: --nav-button;
+    position-area: bottom;
+  }
+  .navbar nav.shown ul {
+    flex-direction: column;
+    padding: 0;
+    justify-content: center;
   }
 }
 
@@ -230,10 +266,49 @@ body:has(.publish-page) {
 .tag-input .input-label:has(input:checked) {
   background-color: var(--dark-beige);
 }
+.tag-input .input-label .tag-title {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
 .tag-input .input-label input {
   width: 20px;
   height: 20px;
+  border-color: #000;
   accent-color: var(--green);
+}
+
+.loader-section {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 0;
+  left: 0;
+  background-color: var(--white);
+  background-size: 50px 50px;
+  background-image: var(--checkered-background);
+}
+.loader-section .loader {
+  width: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.loader-section .loader img {
+  width: 100%;
+}
+.loader-section .loader .patty,
+.loader-section .loader .lettuce {
+  width: 120%;
+}
+.loader-section .loader .lettuce {
+  position: absolute;
+  z-index: 1;
+  top: 25%;
 }
 
 .home-page {
