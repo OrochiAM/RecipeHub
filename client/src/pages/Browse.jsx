@@ -45,12 +45,12 @@ export default function Browse() {
 
   return (
     <main className="browse-page">
-      <div className="filters">
+      <aside className="filters">
         <h3>Time:</h3>
         <TimeInput time={time} setTime={setTime} max={360} />
         <h3>Tags:</h3>
         <TagInput tags={tags} setTags={setTags} />
-      </div>
+      </aside>
 
       <div className="search-cards">
         <div className="search-bar">

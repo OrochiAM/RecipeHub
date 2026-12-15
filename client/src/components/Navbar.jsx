@@ -20,7 +20,7 @@ export default function Navbar() {
         </div>
       </NavLink>
 
-      <button onClick={toggleShown} className={shown && 'active'}>
+      <button onClick={toggleShown} className={shown ? 'active' : null}>
         🍔
       </button>
 

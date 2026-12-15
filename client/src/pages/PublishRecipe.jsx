@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import IngredientInput from '../components/IngredientInput';
-import StepInput from '../components/StepInput';
+
 import useList from '../hooks/useList';
+
+import IngredientInput from '../components/IngredientInput';
+import TagInput from '../components/TagInput';
+import StepInput from '../components/StepInput';
 import TimeInput from '../components/TimeInput';
 
 const newIngredient = () => ({ amount: '', unit: '', name: '' });
@@ -11,6 +14,7 @@ export default function PublishRecipe() {
   const [time, setTime] = useState(0);
   const ingredients = useList(newIngredient);
   const steps = useList(newStep);
+  const [tags, setTags] = useState([]);
 
   return (
     <main className="publish-page">
@@ -59,6 +63,7 @@ export default function PublishRecipe() {
         </div>
 
         <h3>Steps:</h3>
+
         <div className="steps">
           {steps.items.map((step, index) => (
             <StepInput
@@ -72,6 +77,7 @@ export default function PublishRecipe() {
               moveStep={steps.move}
             />
           ))}
+
           <button className="add-step" onClick={steps.add}>
             Add Step
           </button>
@@ -81,6 +87,7 @@ export default function PublishRecipe() {
       <section className="other-info">
         <h2>Other.</h2>
         <TimeInput time={time} setTime={setTime} />
+        <TagInput tags={tags} setTags={setTags} />
       </section>
     </main>
   );

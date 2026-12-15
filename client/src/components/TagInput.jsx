@@ -1,8 +1,6 @@
 import icons from '../utils/tagIcons.js';
 import { initCap } from '../utils/format.js';
 
-console.log(icons);
-
 const tagsArray = Object.entries(icons);
 
 export default function TagInput({ tags, setTags }) {
