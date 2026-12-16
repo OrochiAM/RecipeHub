@@ -80,8 +80,10 @@ body:has(.publish-page) {
   nav {
     ul {
       display: flex;
-      list-style: none;
+      align-items: center;
       gap: 1.6em;
+
+      list-style: none;
     }
 
     li {
@@ -111,8 +113,6 @@ body:has(.publish-page) {
   }
 
   button {
-    display: none;
-
     width: 50px;
     height: 50px;
 
@@ -120,6 +120,10 @@ body:has(.publish-page) {
     border: none;
     border-radius: var(--border-radius);
     font-size: 30px;
+  }
+
+  #hamburger-btn {
+    display: none;
   }
 
   @media (width < 750px) {

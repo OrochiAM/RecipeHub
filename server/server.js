@@ -1,13 +1,28 @@
 import express from 'express';
+import session from 'express-session';
 import { recipeRouter } from './routes/recipeRoutes.js';
-import cors from 'cors';
+import { userRouter } from './routes/userRoutes.js';
 
 const PORT = 8000;
-
 const app = express();
 
-app.use(cors());
-app.use((req, res, next) => setTimeout(next, 1000));
+app.use(express.json());
+
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: false,
+      maxAge: 1000 * 60 * 20,
+    },
+  }),
+);
+
 app.use('/api/recipes', recipeRouter);
+app.use('/api/users', userRouter);
 
 app.listen(PORT, () => console.log(`SERVER LISTENING ON PORT: ${PORT}`));

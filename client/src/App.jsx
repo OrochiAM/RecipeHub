@@ -1,26 +1,41 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Layout from './components/Layout';
+import ProtectedRoute from './components/ProtectedRoute';
+import Loader from './components/Loader';
+
 import Browse from './pages/Browse';
 import Home from './pages/Home';
 import RecipePage from './pages/RecipePage';
 import PublishRecipe from './pages/PublishRecipe';
+import NotFound from './pages/NotFound';
+import Login from './pages/Login';
+
+import { AuthProvider } from './context/AuthContext';
 
 import './css/style.css';
-import Loader from './components/Loader';
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="recipes" element={<Browse />} />
-          <Route path="recipes/:id" element={<RecipePage />} />
-          <Route path="publish" element={<PublishRecipe />} />
-          <Route path="recipes/loader" element={<Loader />} />
-        </Route>
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="recipes" element={<Browse />} />
+            <Route path="recipes/:id" element={<RecipePage />} />
+            <Route path="recipes/loader" element={<Loader />} />
+
+            <Route element={<ProtectedRoute />}>
+              <Route path="publish" element={<PublishRecipe />} />
+            </Route>
+
+            <Route path="login" element={<Login />} />
+
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

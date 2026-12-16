@@ -89,8 +89,9 @@ body:has(.publish-page) {
 }
 .navbar nav ul {
   display: flex;
-  list-style: none;
+  align-items: center;
   gap: 1.6em;
+  list-style: none;
 }
 .navbar nav li {
   font-family: "Funnel Display";
@@ -113,13 +114,15 @@ body:has(.publish-page) {
   filter: brightness(0) saturate(100%) invert(32%) sepia(95%) saturate(994%) hue-rotate(347deg) brightness(89%) contrast(111%);
 }
 .navbar button {
-  display: none;
   width: 50px;
   height: 50px;
   background-color: transparent;
   border: none;
   border-radius: var(--border-radius);
   font-size: 30px;
+}
+.navbar #hamburger-btn {
+  display: none;
 }
 @media (width < 750px) {
   .navbar {

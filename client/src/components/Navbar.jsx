@@ -1,16 +1,19 @@
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import LogoRed from '../assets/logoRed.svg';
 import HomeIcon from '../assets/tags/home.svg';
 import SearchIcon from '../assets/tags/search.svg';
 import AddIcon from '../assets/tags/add.svg';
-import { useState } from 'react';
 
 export default function Navbar() {
   const [shown, setShown] = useState(false);
+  const { user, loading, logout } = useAuth();
 
   const toggleShown = () => {
     setShown((prev) => !prev);
   };
+
   return (
     <header className="navbar">
       <NavLink to="/">
@@ -20,7 +23,11 @@ export default function Navbar() {
         </div>
       </NavLink>
 
-      <button onClick={toggleShown} className={shown ? 'active' : null}>
+      <button
+        onClick={toggleShown}
+        id="hamburger-btn"
+        className={shown ? 'active' : null}
+      >
         🍔
       </button>
 
@@ -46,16 +53,37 @@ export default function Navbar() {
               <p>Browse</p>
             </NavLink>
           </li>
-          <li>
-            <NavLink
-              end
-              to="/publish"
-              className={({ isActive }) => (isActive ? 'active' : null)}
-            >
-              <img src={AddIcon} alt="" />
-              <p>Publish Recipe</p>
-            </NavLink>
-          </li>
+          {user && (
+            <li>
+              <NavLink
+                end
+                to="/publish"
+                className={({ isActive }) => (isActive ? 'active' : null)}
+              >
+                <img src={AddIcon} alt="" />
+                <p>Publish Recipe</p>
+              </NavLink>
+            </li>
+          )}
+          {!loading && (
+            <li>
+              {user ? (
+                <button type="button" className="logout-btn" onClick={logout}>
+                  <img src={AddIcon} alt="" />
+                  <p>Logout</p>
+                </button>
+              ) : (
+                <NavLink
+                  end
+                  to="/login"
+                  className={({ isActive }) => (isActive ? 'active' : null)}
+                >
+                  <img src={AddIcon} alt="" />
+                  <p>Login</p>
+                </NavLink>
+              )}
+            </li>
+          )}
         </ul>
       </nav>
     </header>
