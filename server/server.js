@@ -22,6 +22,7 @@ app.use(
   }),
 );
 
+app.use((req, res, next) => setTimeout(next, 1000));
 app.use('/api/recipes', recipeRouter);
 app.use('/api/users', userRouter);
 
