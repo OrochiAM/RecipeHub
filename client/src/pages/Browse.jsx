@@ -65,13 +65,7 @@ export default function Browse() {
           </label>
         </div>
 
-        <section
-          className="card-container"
-          style={{
-            justifyContent:
-              filteredRecipes.length < 4 ? 'start' : 'space-between',
-          }}
-        >
+        <section className="card-container">
           {filteredRecipes.map((r) => (
             <NavLink key={r.id} to={`/recipes/${r.id}`}>
               <Card recipe={r} />

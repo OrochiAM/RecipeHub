@@ -113,27 +113,37 @@ body:has(.publish-page) {
 .navbar nav li a:hover img {
   filter: brightness(0) saturate(100%) invert(32%) sepia(95%) saturate(994%) hue-rotate(347deg) brightness(89%) contrast(111%);
 }
-.navbar button {
+.navbar .hamburger-btn {
   width: 50px;
   height: 50px;
+  display: none;
   background-color: transparent;
   border: none;
   border-radius: var(--border-radius);
   font-size: 30px;
 }
-.navbar #hamburger-btn {
-  display: none;
+.navbar .logout-btn {
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.4em;
+  background-color: transparent;
+  border: none;
+  font-size: 20px;
+}
+.navbar .logout-btn img {
+  width: 20px;
 }
 @media (width < 750px) {
   .navbar {
     padding: 1em;
   }
-  .navbar button {
+  .navbar .hamburger-btn {
     display: block;
     padding-bottom: 0.3em;
     anchor-name: --nav-button;
   }
-  .navbar button.active {
+  .navbar .hamburger-btn.active {
     background-color: var(--red);
   }
   .navbar nav.not-shown {
@@ -153,7 +163,8 @@ body:has(.publish-page) {
   .navbar nav.shown ul {
     flex-direction: column;
     padding: 0;
-    justify-content: center;
+    align-items: start;
+    justify-content: start;
   }
 }
 
@@ -384,7 +395,7 @@ footer {
   display: grid;
   gap: 2em;
   grid-template-columns: repeat(auto-fit, minmax(300px, max-content));
-  justify-content: start;
+  justify-content: center;
 }
 @media (width < 1450px) {
   .browse-page .search-cards .card-container {

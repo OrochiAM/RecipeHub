@@ -22,7 +22,7 @@ export default function IngredientInput({
         </label>
 
         <label className="input-label">
-          Unit (Optional):
+          Unit:
           <input
             type="text"
             placeholder="e.g. grams..."

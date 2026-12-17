@@ -25,8 +25,7 @@ export default function Navbar() {
 
       <button
         onClick={toggleShown}
-        id="hamburger-btn"
-        className={shown ? 'active' : null}
+        className={shown ? 'active hamburger-btn' : 'hamburger-btn'}
       >
         🍔
       </button>

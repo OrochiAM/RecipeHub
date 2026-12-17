@@ -112,9 +112,11 @@ body:has(.publish-page) {
     }
   }
 
-  button {
+  .hamburger-btn {
     width: 50px;
     height: 50px;
+
+    display: none;
 
     background-color: transparent;
     border: none;
@@ -122,14 +124,26 @@ body:has(.publish-page) {
     font-size: 30px;
   }
 
-  #hamburger-btn {
-    display: none;
+  .logout-btn {
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    gap: 0.4em;
+
+    background-color: transparent;
+    border: none;
+    font-size: 20px;
+
+    img {
+      width: 20px;
+    }
   }
 
   @media (width < 750px) {
     padding: 1em;
 
-    button {
+    .hamburger-btn {
       display: block;
       padding-bottom: 0.3em;
 
@@ -161,7 +175,8 @@ body:has(.publish-page) {
       ul {
         flex-direction: column;
         padding: 0;
-        justify-content: center;
+        align-items: start;
+        justify-content: start;
       }
     }
   }
