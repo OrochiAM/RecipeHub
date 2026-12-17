@@ -16,9 +16,7 @@ export default function RecipePage() {
     const fetchData = async () => {
       try {
         setError(null);
-        const res = await fetch(
-          `http://localhost:8000/api/recipes/${params.id}`,
-        );
+        const res = await fetch(`/api/recipes/${params.id}`);
         if (!res.ok) return setError('Recipe not found!');
         setRecipe(await res.json());
       } catch {

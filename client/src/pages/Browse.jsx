@@ -15,7 +15,7 @@ export default function Browse() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await fetch('http://localhost:8000/api/recipes');
+        const res = await fetch('/api/recipes');
         setRecipes(await res.json());
       } catch (e) {
         console.error(e);
