@@ -18,11 +18,13 @@
 
   .search-cards {
     width: 100%;
+    padding-left: 25%;
+
     display: flex;
     flex-direction: column;
     gap: 1.5em;
     justify-content: end;
-    padding-left: 25%;
+    align-items: center;
 
     .search-bar {
       display: flex;
@@ -31,6 +33,8 @@
       width: 100%;
 
       .input-label {
+        flex: 1;
+
         input {
           width: 100%;
         }
@@ -41,8 +45,16 @@
       width: 100%;
       display: grid;
       gap: 2em;
-      grid-template-columns: repeat(auto-fit, minmax(300px, max-content));
-      justify-content: center;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+
+      .card {
+        width: 100%;
+
+        > img {
+          width: 100%;
+          object-fit: cover;
+        }
+      }
     }
   }
 
