@@ -6,6 +6,7 @@
   .general-info,
   .other-info {
     width: 21%;
+    position: fixed;
   }
 
   .general-info,
@@ -17,7 +18,16 @@
     gap: 1.5em;
   }
 
+  .other-info {
+    right: 4em;
+  }
+
+  .general-info {
+    left: 4em;
+  }
+
   .preparation-info {
+    margin-left: calc(21% + 3em);
     width: 50%;
 
     .number-delete {
@@ -163,11 +173,7 @@
   input[type='text'],
   input[type='number'],
   textarea {
-    padding: 1em;
-
-    font-family: 'Elms Sans';
     font-size: 16px;
-    background-color: var(--beige);
     border-radius: var(--border-radius);
     border: none;
   }
@@ -189,6 +195,11 @@
     .other-info,
     .preparation-info {
       width: 100%;
+
+      position: relative;
+      left: 0;
+      right: 0;
+      margin: 0;
     }
   }
 }

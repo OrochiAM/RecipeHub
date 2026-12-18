@@ -37,9 +37,30 @@ a {
 }
 
 button,
-input {
+input[type=checkbox] {
   cursor: pointer;
   transition-duration: 0.2s;
+}
+
+input[type=text],
+input[type=email],
+input[type=password],
+input[type=number],
+textarea {
+  background-color: var(--beige);
+  border: none;
+  border-radius: var(--border-radius);
+  font-family: "Elms Sans";
+  font-size: 16px;
+  padding: 1em;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  box-shadow: 0 0 0 1000px var(--dark-beige) inset;
+  -webkit-text-fill-color: inherit;
+  caret-color: currentColor;
 }
 
 main {
@@ -58,14 +79,26 @@ body:has(.home-page) {
   background-color: var(--beige);
   overflow-y: scroll;
 }
+body:has(.home-page) .navbar {
+  background-color: var(--beige);
+}
 
 body:has(.browse-page),
 body:has(.recipe-page),
-body:has(.publish-page) {
+body:has(.publish-page),
+body:has(.login-page) {
   background-color: var(--white);
   overflow-y: scroll;
   background-size: 50px 50px;
   background-image: var(--checkered-background);
+}
+body:has(.browse-page) .navbar,
+body:has(.recipe-page) .navbar,
+body:has(.publish-page) .navbar,
+body:has(.login-page) .navbar {
+  background-size: 50px 50px;
+  background-image: var(--checkered-background);
+  background-color: var(--white);
 }
 
 .navbar {
@@ -76,6 +109,7 @@ body:has(.publish-page) {
   justify-content: space-between;
   align-items: center;
   position: fixed;
+  z-index: 1;
 }
 .navbar .logo {
   display: flex;
@@ -139,8 +173,9 @@ body:has(.publish-page) {
     padding: 1em;
   }
   .navbar .hamburger-btn {
-    display: block;
-    padding-bottom: 0.3em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     anchor-name: --nav-button;
   }
   .navbar .hamburger-btn.active {
@@ -398,7 +433,7 @@ footer {
   width: 100%;
   display: grid;
   gap: 2em;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
 .browse-page .search-cards .card-container .card {
   width: 100%;
@@ -408,18 +443,13 @@ footer {
   -o-object-fit: cover;
      object-fit: cover;
 }
-@media (width < 1450px) {
-  .browse-page .search-cards .card-container {
-    justify-content: center !important;
-  }
-}
 @media (width < 1020px) {
   .browse-page .filters {
     display: none;
   }
   .browse-page .search-cards {
     width: 100%;
-    padding-left: 1em;
+    padding: 0;
   }
   .browse-page .search-cards .card-container {
     justify-content: center;
@@ -555,6 +585,7 @@ footer {
 .publish-page .general-info,
 .publish-page .other-info {
   width: 21%;
+  position: fixed;
 }
 .publish-page .general-info,
 .publish-page .other-info,
@@ -563,7 +594,14 @@ footer {
   flex-direction: column;
   gap: 1.5em;
 }
+.publish-page .other-info {
+  right: 4em;
+}
+.publish-page .general-info {
+  left: 4em;
+}
 .publish-page .preparation-info {
+  margin-left: calc(21% + 3em);
   width: 50%;
 }
 .publish-page .preparation-info .number-delete {
@@ -673,10 +711,7 @@ footer {
 .input-label input[type=text],
 .input-label input[type=number],
 .input-label textarea {
-  padding: 1em;
-  font-family: "Elms Sans";
   font-size: 16px;
-  background-color: var(--beige);
   border-radius: var(--border-radius);
   border: none;
 }
@@ -695,5 +730,35 @@ footer {
   .publish-page .other-info,
   .publish-page .preparation-info {
     width: 100%;
+    position: relative;
+    left: 0;
+    right: 0;
+    margin: 0;
   }
+}
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login-page form {
+  width: 400px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+.login-page form button {
+  padding: 1em;
+  background-color: var(--green);
+  border-radius: var(--border-radius);
+  color: var(--white);
+  font-size: 20px;
+  border: none;
+}
+.login-page form button:hover {
+  background-color: var(--dark-green);
+}
+.login-page form button:disabled {
+  background-color: var(--dark-yellow);
 }/*# sourceMappingURL=style.css.map */

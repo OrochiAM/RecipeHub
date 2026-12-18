@@ -45,7 +45,7 @@
       width: 100%;
       display: grid;
       gap: 2em;
-      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 
       .card {
         width: 100%;
@@ -58,14 +58,6 @@
     }
   }
 
-  @media (width < 1450px) {
-    .search-cards {
-      .card-container {
-        justify-content: center !important;
-      }
-    }
-  }
-
   @media (width < 1020px) {
     .filters {
       display: none;
@@ -73,7 +65,7 @@
 
     .search-cards {
       width: 100%;
-      padding-left: 1em;
+      padding: 0;
 
       .card-container {
         justify-content: center;

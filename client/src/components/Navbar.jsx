@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+
 import { useAuth } from '../context/AuthContext';
+
 import LogoRed from '../assets/logoRed.svg';
 import HomeIcon from '../assets/tags/home.svg';
 import SearchIcon from '../assets/tags/search.svg';
 import AddIcon from '../assets/tags/add.svg';
+import BurgerIcon from '../assets/burger/burger-whole.svg';
 
 export default function Navbar() {
   const [shown, setShown] = useState(false);
@@ -27,7 +30,7 @@ export default function Navbar() {
         onClick={toggleShown}
         className={shown ? 'active hamburger-btn' : 'hamburger-btn'}
       >
-        🍔
+        <img src={BurgerIcon} alt="" />
       </button>
 
       <nav className={shown ? 'shown' : 'not-shown'}>

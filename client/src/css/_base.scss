@@ -20,9 +20,31 @@ a {
 }
 
 button,
-input {
+input[type='checkbox'] {
   cursor: pointer;
   transition-duration: 0.2s;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+textarea {
+  background-color: var(--beige);
+  border: none;
+  border-radius: var(--border-radius);
+  font-family: 'Elms Sans';
+  font-size: 16px;
+  padding: 1em;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--dark-beige) inset;
+  box-shadow: 0 0 0 1000px var(--dark-beige) inset;
+  -webkit-text-fill-color: inherit;
+  caret-color: currentColor;
 }
 
 main {
@@ -39,17 +61,28 @@ main {
 body:has(.home-page) {
   background-color: var(--beige);
   overflow-y: scroll;
+
+  .navbar {
+    background-color: var(--beige);
+  }
 }
 
 body:has(.browse-page),
 body:has(.recipe-page),
-body:has(.publish-page) {
+body:has(.publish-page),
+body:has(.login-page) {
   background-color: var(--white);
 
   overflow-y: scroll;
 
   background-size: 50px 50px;
   background-image: var(--checkered-background);
+
+  .navbar {
+    background-size: 50px 50px;
+    background-image: var(--checkered-background);
+    background-color: var(--white);
+  }
 }
 
 .navbar {
@@ -62,6 +95,7 @@ body:has(.publish-page) {
   align-items: center;
 
   position: fixed;
+  z-index: 1;
 
   .logo {
     display: flex;
@@ -144,8 +178,9 @@ body:has(.publish-page) {
     padding: 1em;
 
     .hamburger-btn {
-      display: block;
-      padding-bottom: 0.3em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
 
       anchor-name: --nav-button;
 

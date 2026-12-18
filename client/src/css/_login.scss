@@ -1,0 +1,31 @@
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  form {
+    width: 400px;
+    max-width: 400px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+
+    button {
+      padding: 1em;
+      background-color: var(--green);
+      border-radius: var(--border-radius);
+      color: var(--white);
+      font-size: 20px;
+      border: none;
+
+      &:hover {
+        background-color: var(--dark-green);
+      }
+
+      &:disabled {
+        background-color: var(--dark-yellow);
+      }
+    }
+  }
+}
