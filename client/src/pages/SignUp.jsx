@@ -24,29 +24,31 @@ export default function SignUp() {
       <form onSubmit={handleSubmit}>
         <h2>Sign Up.</h2>
 
-        <label className="input-label">
-          First Name:
-          <input
-            type="text"
-            name="username"
-            placeholder="e.g. user123"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
-        </label>
+        <div className="name-inputs">
+          <label className="input-label">
+            First Name:
+            <input
+              type="text"
+              name="username"
+              placeholder="e.g. user123"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+            />
+          </label>
 
-        <label className="input-label">
-          Last Name:
-          <input
-            type="text"
-            name="username"
-            placeholder="e.g. user123"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
-        </label>
+          <label className="input-label">
+            Last Name:
+            <input
+              type="text"
+              name="username"
+              placeholder="e.g. user123"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+            />
+          </label>
+        </div>
 
         <label className="input-label">
           Email:
@@ -80,7 +82,13 @@ export default function SignUp() {
         )}
 
         <button type="submit" disabled={submitting}>
-          {submitting ? 'Signing Up...' : 'Sign Up'}
+          {submitting ? (
+            'Signing Up...'
+          ) : (
+            <>
+              Sign Up<span>➜</span>
+            </>
+          )}
         </button>
       </form>
     </main>

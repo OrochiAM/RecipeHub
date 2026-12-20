@@ -84,17 +84,6 @@
       }
     }
 
-    .add-ingredient,
-    .add-step {
-      padding: 1em;
-
-      color: var(--white);
-      border: none;
-      border-radius: var(--border-radius);
-      font-size: 20px;
-      font-weight: 500;
-    }
-
     .steps,
     .ingredients {
       display: flex;

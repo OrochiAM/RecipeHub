@@ -68,23 +68,39 @@ export default function Navbar() {
             </li>
           )}
           {!loading && (
-            <li>
+            <>
               {user ? (
-                <button type="button" className="logout-btn" onClick={logout}>
-                  <img src={AddIcon} alt="" />
-                  <p>Logout</p>
-                </button>
+                <li>
+                  <button type="button" className="logout-btn" onClick={logout}>
+                    <img src={AddIcon} alt="" />
+                    <p>Logout</p>
+                  </button>
+                </li>
               ) : (
-                <NavLink
-                  end
-                  to="/login"
-                  className={({ isActive }) => (isActive ? 'active' : null)}
-                >
-                  <img src={AddIcon} alt="" />
-                  <p>Login</p>
-                </NavLink>
+                <>
+                  <li>
+                    <NavLink
+                      end
+                      to="/signup"
+                      className={({ isActive }) => (isActive ? 'active' : null)}
+                    >
+                      <img src={AddIcon} alt="" />
+                      <p>Sign Up</p>
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink
+                      end
+                      to="/login"
+                      className={({ isActive }) => (isActive ? 'active' : null)}
+                    >
+                      <img src={AddIcon} alt="" />
+                      <p>Login</p>
+                    </NavLink>
+                  </li>
+                </>
               )}
-            </li>
+            </>
           )}
         </ul>
       </nav>

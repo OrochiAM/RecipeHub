@@ -20,7 +20,7 @@ export default function PublishRecipe() {
     <main className="publish-page">
       <section className="general-info">
         <h2>General.</h2>
-        <label htmlFor="title" className="input-label">
+        <label className="input-label">
           Recipe Title:
           <input
             type="text"
@@ -30,13 +30,18 @@ export default function PublishRecipe() {
           />
         </label>
 
-        <label htmlFor="description" className="input-label">
+        <label className="input-label">
           Description:
           <textarea
             name="description"
             id="description"
             placeholder="e.g. Spicy chicken wings..."
           />
+        </label>
+
+        <label className="input-label">
+          Image:
+          <input type="file" name="image" id="image" accept="image/*" />
         </label>
       </section>
 
@@ -58,7 +63,7 @@ export default function PublishRecipe() {
             />
           ))}
           <button className="add-ingredient" onClick={ingredients.add}>
-            Add Ingredient
+            Add Ingredient<span>+</span>
           </button>
         </div>
 
@@ -79,7 +84,7 @@ export default function PublishRecipe() {
           ))}
 
           <button className="add-step" onClick={steps.add}>
-            Add Step
+            Add Step<span>+</span>
           </button>
         </div>
       </section>
@@ -88,6 +93,9 @@ export default function PublishRecipe() {
         <h2>Other.</h2>
         <TimeInput time={time} setTime={setTime} />
         <TagInput tags={tags} setTags={setTags} />
+        <button>
+          Publish<span>➜</span>
+        </button>
       </section>
     </main>
   );

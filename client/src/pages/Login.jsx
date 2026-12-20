@@ -65,7 +65,13 @@ export default function Login() {
         )}
 
         <button type="submit" disabled={submitting}>
-          {submitting ? 'Logging in...' : 'Login'}
+          {submitting ? (
+            'Logging in...'
+          ) : (
+            <>
+              Login<span>➜</span>
+            </>
+          )}
         </button>
       </form>
     </main>

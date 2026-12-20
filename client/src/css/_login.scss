@@ -11,20 +11,16 @@
     flex-direction: column;
     gap: 1.5em;
 
-    button {
-      padding: 1em;
-      background-color: var(--green);
-      border-radius: var(--border-radius);
-      color: var(--white);
-      font-size: 20px;
-      border: none;
+    .name-inputs {
+      display: flex;
+      gap: 1em;
 
-      &:hover {
-        background-color: var(--dark-green);
-      }
+      .input-label {
+        width: 50%;
 
-      &:disabled {
-        background-color: var(--dark-yellow);
+        input {
+          width: 100%;
+        }
       }
     }
   }
