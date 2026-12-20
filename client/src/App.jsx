@@ -10,11 +10,11 @@ import RecipePage from './pages/RecipePage';
 import PublishRecipe from './pages/PublishRecipe';
 import NotFound from './pages/NotFound';
 import Login from './pages/Login';
+import SignUp from './pages/SignUp';
 
 import { AuthProvider } from './context/AuthContext';
 
 import './css/style.css';
-import SignUp from './pages/Signup';
 
 function App() {
   return (
