@@ -10,6 +10,7 @@ import RecipePage from './pages/RecipePage';
 import PublishRecipe from './pages/PublishRecipe';
 import NotFound from './pages/NotFound';
 import Login from './pages/Login';
+import SignUp from './pages/SignUp';
 
 import { AuthProvider } from './context/AuthContext';
 
@@ -31,6 +32,7 @@ function App() {
             </Route>
 
             <Route path="login" element={<Login />} />
+            <Route path="signup" element={<SignUp />} />
 
             <Route path="*" element={<NotFound />} />
           </Route>

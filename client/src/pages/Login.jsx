@@ -11,7 +11,6 @@ export default function Login() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // already logged in, or just logged in: go back to where they came from
   if (user)
     return <Navigate to={location.state?.from?.pathname || '/'} replace />;
 
