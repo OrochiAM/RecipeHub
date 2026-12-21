@@ -12,7 +12,7 @@ export default function TagInput({ tags, setTags }) {
   return (
     <div className="tag-input">
       {tagsArray.map((t) => (
-        <label className="input-label">
+        <label className="input-label" key={t[0]}>
           <div className="tag-title">
             <img src={t[1]} alt="" />
             {initCap(t[0])}

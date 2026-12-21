@@ -8,10 +8,10 @@ export default function Card({ recipe }) {
   return (
     <div className="card">
       <div className="tags-rating">
-        <Tags tags={[recipe.difficulty, ...recipe.tags]} />
+        <Tags tags={recipe.tags} />
         <Stars rating={recipe.rating} />
       </div>
-      <img src={recipe.image} alt="" />
+      {recipe.imageUrl && <img src={recipe.imageUrl} alt="" />}
       <p className="title" title={recipe.title}>
         {recipe.title}
       </p>

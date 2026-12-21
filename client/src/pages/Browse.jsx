@@ -16,6 +16,7 @@ export default function Browse() {
     const fetchData = async () => {
       try {
         const res = await fetch('/api/recipes');
+        if (!res.ok) throw new Error('Failed to load recipes');
         setRecipes(await res.json());
       } catch (e) {
         console.error(e);
@@ -32,9 +33,7 @@ export default function Browse() {
         r.author.toLowerCase().includes(search.trim().toLowerCase()),
     )
     .filter((r) => r.totalMinutes <= time || time == 0)
-    .filter((r) =>
-      tags.every((tag) => r.tags.includes(tag) || r.difficulty === tag),
-    );
+    .filter((r) => tags.every((tag) => r.tags.includes(tag)));
 
   if (!recipes)
     return (

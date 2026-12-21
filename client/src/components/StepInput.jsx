@@ -24,6 +24,7 @@ export default function StepInput({
             onClick={() => moveStep(index, 'up')}
             disabled={isFirst}
             className="up"
+            type="button"
           >
             ⬆
           </button>
@@ -31,6 +32,7 @@ export default function StepInput({
             onClick={() => moveStep(index, 'down')}
             disabled={isLast}
             className="down"
+            type="button"
           >
             ⬇︎
           </button>
@@ -38,6 +40,7 @@ export default function StepInput({
             onClick={() => removeStep(index)}
             disabled={isFirst && isLast}
             className="delete"
+            type="button"
           >
             X
           </button>

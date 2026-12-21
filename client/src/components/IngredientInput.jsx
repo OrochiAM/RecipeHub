@@ -49,6 +49,7 @@ export default function IngredientInput({
             onClick={() => moveIngredient(index, 'up')}
             disabled={isFirst}
             className="up"
+            type="button"
           >
             ⬆
           </button>
@@ -56,6 +57,7 @@ export default function IngredientInput({
             onClick={() => moveIngredient(index, 'down')}
             disabled={isLast}
             className="down"
+            type="button"
           >
             ⬇︎
           </button>
@@ -63,6 +65,7 @@ export default function IngredientInput({
             onClick={() => removeIngredient(index)}
             disabled={isFirst && isLast}
             className="delete"
+            type="button"
           >
             X
           </button>

@@ -44,7 +44,7 @@ export default function RecipePage() {
     <main className="recipe-page">
       <div className="recipe-info">
         <div className="recipe-image">
-          <img src={recipe.image} alt={recipe.title} />
+          {recipe.imageUrl && <img src={recipe.imageUrl} alt={recipe.title} />}
         </div>
         <p className="recipe-title">{recipe.title}</p>
 
@@ -54,10 +54,7 @@ export default function RecipePage() {
         </div>
 
         <div className="tags">
-          <Tags
-            tags={[recipe.difficulty, ...recipe.tags]}
-            variation="with-text"
-          />
+          <Tags tags={recipe.tags} variation="with-text" />
         </div>
 
         <p className="recipe-description">{recipe.description}</p>
@@ -65,8 +62,8 @@ export default function RecipePage() {
         <h2>INGREDIENTS:</h2>
         <div className="ingredients">
           <ol>
-            {recipe.ingredients.map((i) => (
-              <li key={i.name}>{`${i.name} ${i.amount} ${i.unit}`}</li>
+            {recipe.ingredients.map((i, index) => (
+              <li key={index}>{`${i.name} ${i.amount} ${i.unit}`}</li>
             ))}
           </ol>
         </div>
