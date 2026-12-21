@@ -1,5 +1,11 @@
+import { useParams } from 'react-router-dom';
+
 export default function User() {
   const params = useParams();
 
-  return <h1>USER: #{params.id}</h1>;
+  return (
+    <main>
+      <h1>USER: #{params.id}</h1>
+    </main>
+  );
 }

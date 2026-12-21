@@ -38,7 +38,6 @@ export default function Login() {
           <input
             type="email"
             name="email"
-            autoComplete="email"
             placeholder="e.g. aleksa@recipehub.test"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -51,7 +50,7 @@ export default function Login() {
           <input
             type="password"
             name="password"
-            autoComplete="current-password"
+            placeholder="************"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required

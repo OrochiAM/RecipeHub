@@ -184,6 +184,7 @@ body:has(.login-page) .navbar {
   color: #000;
   font-weight: normal;
   transition-duration: 0s;
+  height: auto;
 }
 .navbar nav li button:hover {
   color: var(--red);
@@ -232,16 +233,15 @@ body:has(.login-page) .navbar {
     display: none;
   }
   .navbar nav.shown {
-    width: 200px;
-    padding: 2em 1em;
+    width: 235px;
+    padding: 2em;
     margin-right: 1em;
     margin-top: 5.3em;
     display: flex;
-    justify-content: center;
+    justify-content: start;
     align-items: center;
     position: absolute;
     z-index: 10;
-    display: flex;
     background-color: var(--dark-beige);
     border-radius: var(--border-radius);
     position-anchor: --nav-button;

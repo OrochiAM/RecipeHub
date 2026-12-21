@@ -41,7 +41,6 @@ export default function SignUp() {
             <input
               type="text"
               name="firstName"
-              autoComplete="given-name"
               placeholder="e.g. Aleksa"
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
@@ -54,7 +53,6 @@ export default function SignUp() {
             <input
               type="text"
               name="lastName"
-              autoComplete="family-name"
               placeholder="e.g. Petrović"
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
@@ -68,7 +66,6 @@ export default function SignUp() {
           <input
             type="email"
             name="email"
-            autoComplete="email"
             placeholder="e.g. aleksa@recipehub.test"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -81,6 +78,7 @@ export default function SignUp() {
           <input
             type="password"
             name="password"
+            placeholder="************"
             autoComplete="new-password"
             minLength={8}
             value={password}
