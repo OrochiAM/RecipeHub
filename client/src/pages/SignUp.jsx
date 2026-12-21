@@ -3,10 +3,11 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function SignUp() {
-  const { user, login } = useAuth();
+  const { user, signup } = useAuth();
   const location = useLocation();
 
-  const [username, setUsername] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -17,6 +18,16 @@ export default function SignUp() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
+    setSubmitting(true);
+
+    try {
+      await signup({ firstName, lastName, email, password });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -29,10 +40,11 @@ export default function SignUp() {
             First Name:
             <input
               type="text"
-              name="username"
-              placeholder="e.g. user123"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              name="firstName"
+              autoComplete="given-name"
+              placeholder="e.g. Aleksa"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
               required
             />
           </label>
@@ -41,10 +53,11 @@ export default function SignUp() {
             Last Name:
             <input
               type="text"
-              name="username"
-              placeholder="e.g. user123"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              name="lastName"
+              autoComplete="family-name"
+              placeholder="e.g. Petrović"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
               required
             />
           </label>
@@ -68,7 +81,8 @@ export default function SignUp() {
           <input
             type="password"
             name="password"
-            autoComplete="current-password"
+            autoComplete="new-password"
+            minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required

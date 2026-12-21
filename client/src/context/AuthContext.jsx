@@ -21,17 +21,23 @@ export function AuthProvider({ children }) {
     checkSession();
   }, []);
 
-  const login = async (email, password) => {
-    const res = await fetch('/api/users/login', {
+  const authenticate = async (url, body, fallback) => {
+    const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify(body),
     });
     const data = await res.json();
 
-    if (!res.ok) throw new Error(data.message || 'Login failed');
+    if (!res.ok) throw new Error(data.message || fallback);
     setUser(data);
   };
+
+  const login = (email, password) =>
+    authenticate('/api/users/login', { email, password }, 'Login failed');
+
+  const signup = (fields) =>
+    authenticate('/api/users/signup', fields, 'Signup failed');
 
   const logout = async () => {
     await fetch('/api/users/logout', { method: 'POST' });
@@ -39,7 +45,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, signup, logout }}>
       {children}
     </AuthContext.Provider>
   );
