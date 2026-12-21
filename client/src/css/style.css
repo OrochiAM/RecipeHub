@@ -80,6 +80,11 @@ button:hover span {
   display: block;
 }
 
+.error {
+  color: var(--red);
+  font-weight: 600;
+}
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
@@ -784,4 +789,7 @@ footer {
 }
 .login-page form .name-inputs .input-label input {
   width: 100%;
+}
+.login-page form button:disabled {
+  background-color: var(--yellow);
 }/*# sourceMappingURL=style.css.map */

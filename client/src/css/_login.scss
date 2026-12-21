@@ -23,5 +23,9 @@
         }
       }
     }
+
+    button:disabled {
+      background-color: var(--yellow);
+    }
   }
 }

@@ -68,6 +68,11 @@ button {
   }
 }
 
+.error {
+  color: var(--red);
+  font-weight: 600;
+}
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
