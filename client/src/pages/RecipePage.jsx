@@ -46,6 +46,7 @@ export default function RecipePage() {
         <div className="recipe-image">
           {recipe.imageUrl && <img src={recipe.imageUrl} alt={recipe.title} />}
         </div>
+
         <p className="recipe-title">{recipe.title}</p>
 
         <div className="stars-time">

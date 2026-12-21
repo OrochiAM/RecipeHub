@@ -345,7 +345,7 @@ body:has(.login-page) {
 
 .slider-time {
   height: 40px;
-  margin-bottom: 18px;
+  margin-bottom: 2em;
 
   display: flex;
   anchor-scope: --thumb;
@@ -353,7 +353,7 @@ body:has(.login-page) {
   .time {
     -webkit-appearance: none;
     appearance: none;
-    width: 400px;
+    width: 100%;
     background: none;
 
     &::-webkit-slider-runnable-track {
@@ -427,11 +427,20 @@ body:has(.login-page) {
     }
 
     input {
-      width: 20px;
-      height: 20px;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      margin: 0;
 
-      border-color: #000;
-      accent-color: var(--green);
+      border: none;
+      border-radius: 6px;
+      background-color: var(--red);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+
+      &:checked {
+        background-color: var(--green);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
     }
   }
 }

@@ -196,11 +196,13 @@
 @media (width < 1000px) {
   .publish-page {
     flex-direction: column;
+    gap: 3em;
 
     .general-info,
     .other-info,
     .preparation-info {
       width: 100%;
+      height: auto;
 
       position: relative;
       left: 0;
