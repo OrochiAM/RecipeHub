@@ -1,15 +1,106 @@
-import recipes from '../data/recipes.js';
+import { pool } from '../data/db.js';
 
-export const getRecipes = (req, res) => {
-  console.log(`REQUESTED ALL RECIPES.`);
-  res.json(recipes);
+const SELECT_RECIPES = `
+  select r.id, r.title, r.description, r.tags, r.ingredients, r.steps,
+         r.image_url as "imageUrl",
+         r.total_minutes as "totalMinutes",
+         r.rating::float as rating,
+         concat_ws(' ', u.first_name, u.last_name) as author
+  from recipes r
+  join users u on u.id = r.author_id
+`;
+
+const clean = (value) => String(value ?? '').trim();
+
+export const getRecipes = async (req, res) => {
+  try {
+    const { rows } = await pool.query(`${SELECT_RECIPES} order by r.id desc`);
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not load recipes' });
+  }
 };
 
-export const getRecipeById = (req, res) => {
-  const { recipeId } = req.params;
+export const getRecipeById = async (req, res) => {
+  const id = Number(req.params.recipeId);
 
-  console.log(`REQUESTED RECIPE ID: ${recipeId}`);
-  let filteredRecipes = recipes.find((r) => r.id == recipeId);
+  if (!Number.isInteger(id)) {
+    return res.status(404).json({ message: 'Recipe not found' });
+  }
 
-  res.json(filteredRecipes);
+  try {
+    const { rows } = await pool.query(`${SELECT_RECIPES} where r.id = $1`, [
+      id,
+    ]);
+
+    if (!rows[0]) return res.status(404).json({ message: 'Recipe not found' });
+
+    res.json(rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not load recipe' });
+  }
+};
+
+export const createRecipe = async (req, res) => {
+  if (!req.session.userId) {
+    return res.status(401).json({ message: 'Log in to publish a recipe' });
+  }
+
+  const body = req.body ?? {};
+  const title = clean(body.title);
+  const description = clean(body.description);
+  const totalMinutes = Number(body.totalMinutes);
+  const tags = Array.isArray(body.tags)
+    ? body.tags.map(clean).filter(Boolean)
+    : [];
+
+  const ingredients = (Array.isArray(body.ingredients) ? body.ingredients : [])
+    .map((i) => ({
+      amount: clean(i?.amount),
+      unit: clean(i?.unit),
+      name: clean(i?.name),
+    }))
+    .filter((i) => i.name);
+
+  const steps = (Array.isArray(body.steps) ? body.steps : [])
+    .map((s) => ({ text: clean(s?.text) }))
+    .filter((s) => s.text);
+
+  if (
+    !title ||
+    !description ||
+    !Number.isInteger(totalMinutes) ||
+    totalMinutes <= 0 ||
+    !ingredients.length ||
+    !steps.length
+  ) {
+    return res.status(400).json({
+      message: 'Title, description, time, ingredients and steps are required',
+    });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `insert into recipes
+         (author_id, title, description, total_minutes, tags, ingredients, steps)
+       values ($1, $2, $3, $4, $5, $6, $7)
+       returning id`,
+      [
+        req.session.userId,
+        title,
+        description,
+        totalMinutes,
+        tags,
+        JSON.stringify(ingredients),
+        JSON.stringify(steps),
+      ],
+    );
+
+    res.status(201).json(rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not publish recipe' });
+  }
 };
