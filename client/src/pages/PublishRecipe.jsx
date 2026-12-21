@@ -135,21 +135,23 @@ export default function PublishRecipe() {
         </section>
 
         <section className="other-info">
-          <h2>Other.</h2>
+          <div className="input">
+            <h2>Other.</h2>
+            <TimeInput time={time} setTime={setTime} />
+            <TagInput tags={tags} setTags={setTags} />
+          </div>
+          <div className="publish">
+            {error && (
+              <p className="error" role="alert">
+                {error}
+              </p>
+            )}
 
-          <TimeInput time={time} setTime={setTime} />
-          <TagInput tags={tags} setTags={setTags} />
-
-          {error && (
-            <p className="error" role="alert">
-              {error}
-            </p>
-          )}
-
-          <button type="submit" disabled={submitting}>
-            {submitting ? 'Publishing...' : 'Publish'}
-            <span>➜</span>
-          </button>
+            <button type="submit" disabled={submitting} className="publish-btn">
+              {submitting ? 'Publishing...' : 'Publish'}
+              <span>➜</span>
+            </button>
+          </div>
         </section>
       </form>
     </main>

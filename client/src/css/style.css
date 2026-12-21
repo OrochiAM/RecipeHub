@@ -199,6 +199,9 @@ body:has(.login-page) .navbar {
   border: none;
   border-radius: var(--border-radius);
   font-size: 30px;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }
 .navbar .logout-btn {
   padding: 0;
@@ -634,6 +637,7 @@ footer {
 .publish-page .general-info,
 .publish-page .other-info {
   width: 21%;
+  height: calc(100vh - 100px - 2.7em);
   position: fixed;
 }
 .publish-page .general-info,
@@ -644,7 +648,18 @@ footer {
   gap: 1.5em;
 }
 .publish-page .other-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   right: 4em;
+}
+.publish-page .other-info .input {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+.publish-page .other-info .publish button {
+  width: 100%;
 }
 .publish-page .general-info {
   left: 4em;

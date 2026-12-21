@@ -6,6 +6,7 @@
   .general-info,
   .other-info {
     width: 21%;
+    height: calc(100vh - 100px - 2.7em);
     position: fixed;
   }
 
@@ -19,7 +20,23 @@
   }
 
   .other-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
     right: 4em;
+
+    .input {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5em;
+    }
+
+    .publish {
+      button {
+        width: 100%;
+      }
+    }
   }
 
   .general-info {

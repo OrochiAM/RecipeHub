@@ -210,6 +210,8 @@ body:has(.login-page) {
     border: none;
     border-radius: var(--border-radius);
     font-size: 30px;
+
+    user-select: none;
   }
 
   .logout-btn {
