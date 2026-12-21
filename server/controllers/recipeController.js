@@ -2,7 +2,10 @@ import { pool } from '../data/db.js';
 
 const SELECT_RECIPES = `
   select r.id, r.title, r.description, r.tags, r.ingredients, r.steps,
-         r.image_url as "imageUrl",
+         coalesce(
+           r.image_url,
+           'https://placehold.co/600x400?text=' || replace(r.title, ' ', '+')
+         ) as "imageUrl",
          r.total_minutes as "totalMinutes",
          r.rating::float as rating,
          concat_ws(' ', u.first_name, u.last_name) as author

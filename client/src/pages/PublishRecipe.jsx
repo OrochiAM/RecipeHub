@@ -24,6 +24,7 @@ export default function PublishRecipe() {
     e.preventDefault();
     setError('');
     setSubmitting(true);
+
     const form = new FormData(e.currentTarget);
 
     try {
@@ -39,6 +40,7 @@ export default function PublishRecipe() {
           steps: steps.items,
         }),
       });
+
       const data = await res.json();
 
       if (!res.ok) throw new Error(data.message || 'Could not publish recipe');
@@ -55,6 +57,7 @@ export default function PublishRecipe() {
       <form onSubmit={handleSubmit} style={{ display: 'contents' }}>
         <section className="general-info">
           <h2>General.</h2>
+
           <label className="input-label">
             Recipe Title:
             <input
@@ -99,6 +102,7 @@ export default function PublishRecipe() {
                 moveIngredient={ingredients.move}
               />
             ))}
+
             <button
               type="button"
               className="add-ingredient"
@@ -132,13 +136,16 @@ export default function PublishRecipe() {
 
         <section className="other-info">
           <h2>Other.</h2>
+
           <TimeInput time={time} setTime={setTime} />
           <TagInput tags={tags} setTags={setTags} />
+
           {error && (
             <p className="error" role="alert">
               {error}
             </p>
           )}
+
           <button type="submit" disabled={submitting}>
             {submitting ? 'Publishing...' : 'Publish'}
             <span>➜</span>

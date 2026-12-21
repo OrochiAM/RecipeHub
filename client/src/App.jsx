@@ -15,6 +15,7 @@ import SignUp from './pages/SignUp';
 import { AuthProvider } from './context/AuthContext';
 
 import './css/style.css';
+import User from './pages/User';
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
 
             <Route path="login" element={<Login />} />
             <Route path="signup" element={<SignUp />} />
+            <Route path="user/:id" element={<User />} />
 
             <Route path="*" element={<NotFound />} />
           </Route>
