@@ -79,6 +79,9 @@ button:hover {
 button:hover span {
   display: block;
 }
+button:disabled {
+  background-color: var(--dark-yellow);
+}
 
 .error {
   color: var(--red);
@@ -796,5 +799,5 @@ footer {
   width: 100%;
 }
 .login-page form button:disabled {
-  background-color: var(--yellow);
+  background-color: var(--dark-yellow);
 }/*# sourceMappingURL=style.css.map */

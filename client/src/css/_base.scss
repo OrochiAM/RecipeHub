@@ -66,6 +66,10 @@ button {
       display: block;
     }
   }
+
+  &:disabled {
+    background-color: var(--dark-yellow);
+  }
 }
 
 .error {
