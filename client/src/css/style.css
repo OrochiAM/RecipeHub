@@ -35,6 +35,9 @@ a {
   text-decoration: none;
   color: #000;
 }
+a:hover {
+  color: #380b0b;
+}
 
 button,
 input[type=checkbox] {
@@ -260,7 +263,6 @@ body:has(.login-page) .navbar {
   padding: 1.5em;
   border-radius: var(--border-radius);
   background-color: var(--beige);
-  cursor: pointer;
   transition-duration: 0.2s;
 }
 .card:hover {
@@ -281,7 +283,7 @@ body:has(.login-page) .navbar {
 .card .tags-rating .stars img {
   height: 19px;
 }
-.card > img {
+.card a > img {
   width: 100%;
   height: 180px;
   -o-object-fit: cover;
@@ -306,6 +308,21 @@ body:has(.login-page) .navbar {
 }
 .card .time-author .recipe-time img {
   width: 20px;
+}
+
+.card-container {
+  width: 100%;
+  display: grid;
+  gap: 2em;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.card-container .card {
+  width: 100%;
+}
+.card-container .card > img {
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .slider-time {
@@ -490,20 +507,6 @@ footer {
 }
 .browse-page .search-cards .search-bar .input-label input {
   width: 100%;
-}
-.browse-page .search-cards .card-container {
-  width: 100%;
-  display: grid;
-  gap: 2em;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-}
-.browse-page .search-cards .card-container .card {
-  width: 100%;
-}
-.browse-page .search-cards .card-container .card > img {
-  width: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
 }
 @media (width < 1020px) {
   .browse-page .filters {

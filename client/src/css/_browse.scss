@@ -40,22 +40,6 @@
         }
       }
     }
-
-    .card-container {
-      width: 100%;
-      display: grid;
-      gap: 2em;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-
-      .card {
-        width: 100%;
-
-        > img {
-          width: 100%;
-          object-fit: cover;
-        }
-      }
-    }
   }
 
   @media (width < 1020px) {

@@ -30,11 +30,12 @@ function App() {
 
             <Route element={<ProtectedRoute />}>
               <Route path="publish" element={<PublishRecipe />} />
+              <Route path="user/me" element={<User />} />
             </Route>
 
+            <Route path="user/:id" element={<User />} />
             <Route path="login" element={<Login />} />
             <Route path="signup" element={<SignUp />} />
-            <Route path="user/:id" element={<User />} />
 
             <Route path="*" element={<NotFound />} />
           </Route>

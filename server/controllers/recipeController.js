@@ -1,7 +1,7 @@
 import { pool } from '../data/db.js';
 
-const SELECT_RECIPES = `
-  select r.id, r.title, r.description, r.tags, r.ingredients, r.steps,
+export const SELECT_RECIPES = `
+  select r.id, r.title, r.description, r.tags, r.ingredients, r.steps, r.author_id as "authorId",
          coalesce(
            r.image_url,
            'https://placehold.co/600x400?text=' || replace(r.title, ' ', '+')

@@ -66,9 +66,7 @@ export default function Browse() {
 
         <section className="card-container">
           {filteredRecipes.map((r) => (
-            <NavLink key={r.id} to={`/recipes/${r.id}`}>
-              <Card recipe={r} />
-            </NavLink>
+            <Card recipe={r} />
           ))}
         </section>
       </div>

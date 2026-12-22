@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { pool } from '../data/db.js';
+import { SELECT_RECIPES } from './recipeController.js';
 
 const SELECT_USER = `
   select id, first_name as "firstName", last_name as "lastName",
@@ -98,4 +99,32 @@ export const logout = (req, res) => {
     res.clearCookie('connect.sid');
     res.json({ message: 'Logged out' });
   });
+};
+
+export const getUserById = async (req, res) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id)) {
+    return res.status(404).json({ message: 'User not found' });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `select id, first_name as "firstName", last_name as "lastName"
+       from users where id = $1`,
+      [id],
+    );
+
+    if (!rows[0]) return res.status(404).json({ message: 'User not found' });
+
+    const { rows: recipes } = await pool.query(
+      `${SELECT_RECIPES} where r.author_id = $1 order by r.id desc`,
+      [id],
+    );
+
+    res.json({ ...rows[0], recipes });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not load user' });
+  }
 };
