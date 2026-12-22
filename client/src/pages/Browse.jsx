@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
 
 import Card from '../components/Card';
 import TimeInput from '../components/TimeInput';
@@ -45,10 +44,15 @@ export default function Browse() {
   return (
     <main className="browse-page">
       <aside className="filters">
-        <h3>Time:</h3>
-        <TimeInput time={time} setTime={setTime} max={360} />
-        <h3>Tags:</h3>
-        <TagInput tags={tags} setTags={setTags} />
+        <h2>Filters</h2>
+        <div className="time-input-container">
+          <h3>Time</h3>
+          <TimeInput time={time} setTime={setTime} max={360} />
+        </div>
+        <div className="tag-input-container">
+          <h3>Tags</h3>
+          <TagInput tags={tags} setTags={setTags} />
+        </div>
       </aside>
 
       <div className="search-cards">

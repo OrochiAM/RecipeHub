@@ -7,6 +7,9 @@ import LogoRed from '../assets/logoRed.svg';
 import HomeIcon from '../assets/tags/home.svg';
 import SearchIcon from '../assets/tags/search.svg';
 import AddIcon from '../assets/tags/add.svg';
+import UserIcon from '../assets/tags/user.svg';
+import LoginIcon from '../assets/tags/login.svg';
+import LogoutIcon from '../assets/tags/logout.svg';
 import BurgerIcon from '../assets/burger/burger-whole.svg';
 
 export default function Navbar() {
@@ -77,7 +80,7 @@ export default function Navbar() {
                       className="logout-btn"
                       onClick={logout}
                     >
-                      <img src={AddIcon} alt="" />
+                      <img src={LogoutIcon} alt="" />
                       <p>Logout</p>
                     </button>
                   </li>
@@ -87,8 +90,8 @@ export default function Navbar() {
                       to="/user/me"
                       className={({ isActive }) => (isActive ? 'active' : null)}
                     >
-                      <img src={AddIcon} alt="" />
-                      <p>USER</p>
+                      <img src={UserIcon} alt="" />
+                      <p>User</p>
                     </NavLink>
                   </li>
                 </>
@@ -110,7 +113,7 @@ export default function Navbar() {
                       to="/login"
                       className={({ isActive }) => (isActive ? 'active' : null)}
                     >
-                      <img src={AddIcon} alt="" />
+                      <img src={LoginIcon} alt="" />
                       <p>Login</p>
                     </NavLink>
                   </li>
