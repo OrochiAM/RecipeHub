@@ -122,7 +122,8 @@ body:has(.home-page) .navbar {
 body:has(.browse-page),
 body:has(.recipe-page),
 body:has(.publish-page),
-body:has(.login-page) {
+body:has(.login-page),
+body:has(.user-page) {
   background-color: var(--white);
   overflow-y: scroll;
   background-size: 50px 50px;
@@ -131,7 +132,8 @@ body:has(.login-page) {
 body:has(.browse-page) .navbar,
 body:has(.recipe-page) .navbar,
 body:has(.publish-page) .navbar,
-body:has(.login-page) .navbar {
+body:has(.login-page) .navbar,
+body:has(.user-page) .navbar {
   background-size: 50px 50px;
   background-image: var(--checkered-background);
   background-color: var(--white);

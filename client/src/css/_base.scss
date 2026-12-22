@@ -113,7 +113,8 @@ body:has(.home-page) {
 body:has(.browse-page),
 body:has(.recipe-page),
 body:has(.publish-page),
-body:has(.login-page) {
+body:has(.login-page),
+body:has(.user-page) {
   background-color: var(--white);
 
   overflow-y: scroll;

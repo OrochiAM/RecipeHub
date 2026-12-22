@@ -43,7 +43,7 @@ export default function User() {
     );
 
   return (
-    <main>
+    <main className="user-page">
       <h1>
         {profile.firstName} {profile.lastName}
       </h1>
