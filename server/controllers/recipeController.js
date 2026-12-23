@@ -107,3 +107,71 @@ export const createRecipe = async (req, res) => {
     res.status(500).json({ message: 'Could not publish recipe' });
   }
 };
+
+const COMMENT_FIELDS = `
+  c.id, c.text, c.created_at as "createdAt", c.user_id as "userId",
+  concat_ws(' ', u.first_name, u.last_name) as "user"
+`;
+
+export const getComments = async (req, res) => {
+  const id = Number(req.params.recipeId);
+
+  if (!Number.isInteger(id)) {
+    return res.status(404).json({ message: 'Recipe not found' });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `select ${COMMENT_FIELDS}
+       from comments c
+       join users u on u.id = c.user_id
+       where c.recipe_id = $1
+       order by c.created_at desc`,
+      [id],
+    );
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not load comments' });
+  }
+};
+
+export const createComment = async (req, res) => {
+  if (!req.session.userId) {
+    return res.status(401).json({ message: 'Log in to comment' });
+  }
+
+  const id = Number(req.params.recipeId);
+  const text = clean(req.body?.text);
+
+  if (!Number.isInteger(id)) {
+    return res.status(404).json({ message: 'Recipe not found' });
+  }
+
+  if (!text || text.length > 1000) {
+    return res
+      .status(400)
+      .json({ message: 'Comment must be 1 to 1000 characters' });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `with c as (
+         insert into comments (recipe_id, user_id, text)
+         values ($1, $2, $3)
+         returning id, text, created_at, user_id
+       )
+       select ${COMMENT_FIELDS}
+       from c
+       join users u on u.id = c.user_id`,
+      [id, req.session.userId, text],
+    );
+    res.status(201).json(rows[0]);
+  } catch (err) {
+    if (err.code === '23503') {
+      return res.status(404).json({ message: 'Recipe not found' });
+    }
+    console.error(err);
+    res.status(500).json({ message: 'Could not post comment' });
+  }
+};

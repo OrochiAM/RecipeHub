@@ -6,6 +6,7 @@ import Tags from '../components/Tags';
 import Loader from '../components/Loader';
 
 import { hourFormatString } from '../utils/format';
+import Comments from '../components/Comments';
 
 export default function RecipePage() {
   const [recipe, setRecipe] = useState(null);
@@ -41,47 +42,55 @@ export default function RecipePage() {
     );
 
   return (
-    <main className="recipe-page">
-      <div className="recipe-info">
-        <div className="recipe-image">
-          {recipe.imageUrl && <img src={recipe.imageUrl} alt={recipe.title} />}
-        </div>
-
-        <p className="recipe-title">{recipe.title}</p>
-
-        <div className="stars-time">
-          <p>{hourFormatString(recipe.totalMinutes)}</p>
-          <Stars rating={recipe.rating} />
-        </div>
-
-        <div className="tags">
-          <Tags tags={recipe.tags} variation="with-text" />
-        </div>
-
-        <p className="recipe-description">{recipe.description}</p>
-
-        <h2>INGREDIENTS:</h2>
-        <div className="ingredients">
-          <ol>
-            {recipe.ingredients.map((i, index) => (
-              <li key={index}>{`${i.name} ${i.amount} ${i.unit}`}</li>
-            ))}
-          </ol>
-        </div>
-      </div>
-
-      <div className="recipe-steps">
-        <h2>Recipe:</h2>
-        {recipe.steps.map((s, index) => (
-          <div className="step" key={index}>
-            <div className="text-section">
-              <p className="index">{index + 1}.</p>
-              <p className="text">{s.text}</p>
+    <>
+      <main className="recipe-page">
+        <div className="recipe">
+          <div className="recipe-info">
+            <div className="recipe-image">
+              {recipe.imageUrl && (
+                <img src={recipe.imageUrl} alt={recipe.title} />
+              )}
             </div>
-            {s.image ? <img src={s.image} alt="" /> : null}
+
+            <p className="recipe-title">{recipe.title}</p>
+
+            <div className="stars-time">
+              <p>{hourFormatString(recipe.totalMinutes)}</p>
+              <Stars rating={recipe.rating} />
+            </div>
+
+            <div className="tags">
+              <Tags tags={recipe.tags} variation="with-text" />
+            </div>
+
+            <p className="recipe-description">{recipe.description}</p>
+
+            <h2>INGREDIENTS:</h2>
+            <div className="ingredients">
+              <ol>
+                {recipe.ingredients.map((i, index) => (
+                  <li key={index}>{`${i.name} ${i.amount} ${i.unit}`}</li>
+                ))}
+              </ol>
+            </div>
           </div>
-        ))}
-      </div>
-    </main>
+
+          <div className="recipe-steps">
+            <h2>Recipe:</h2>
+            {recipe.steps.map((s, index) => (
+              <div className="step" key={index}>
+                <div className="text-section">
+                  <p className="index">{index + 1}.</p>
+                  <p className="text">{s.text}</p>
+                </div>
+                {s.image ? <img src={s.image} alt="" /> : null}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <Comments recipeId={recipe.id} />
+      </main>
+    </>
   );
 }

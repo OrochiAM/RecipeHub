@@ -512,3 +512,57 @@ footer {
   justify-content: center;
   align-items: center;
 }
+
+.comments {
+  max-width: 700px;
+  width: 70%;
+
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  gap: 2em;
+
+  .input-label {
+    textarea {
+      min-height: 100px;
+      margin-bottom: 0.5em;
+    }
+  }
+
+  .comment {
+    width: 100%;
+
+    display: flex;
+    gap: 1em;
+    justify-content: center;
+    align-items: center;
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+
+      img {
+        width: 70px;
+        height: 70px;
+
+        background-color: #eee;
+      }
+    }
+
+    .right {
+      width: 84%;
+      min-height: 100px;
+      padding: 1em;
+      padding-bottom: 2em;
+      border-radius: var(--border-radius);
+      background-color: var(--beige);
+      position: relative;
+
+      .date {
+        position: absolute;
+        bottom: 0.5em;
+        right: 1em;
+      }
+    }
+  }
+}
