@@ -527,14 +527,13 @@ footer {
 }
 .browse-page .filters {
   width: 15%;
+  position: fixed;
   display: flex;
   flex-direction: column;
-  position: fixed;
+  gap: 2em;
 }
-.browse-page .filters .time-input-container,
-.browse-page .filters .tag-input-container {
-  border-bottom: solid 2px var(--beige);
-  padding: 1.5em 0;
+.browse-page .filters h3 {
+  margin-bottom: 0.5em;
 }
 .browse-page .search-cards {
   width: 100%;

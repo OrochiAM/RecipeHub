@@ -8,15 +8,14 @@
 
   .filters {
     width: 15%;
-    display: flex;
-    flex-direction: column;
-
     position: fixed;
 
-    .time-input-container,
-    .tag-input-container {
-      border-bottom: solid 2px var(--beige);
-      padding: 1.5em 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+
+    h3 {
+      margin-bottom: 0.5em;
     }
   }
 
