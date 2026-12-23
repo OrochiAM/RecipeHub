@@ -36,7 +36,7 @@ a {
   color: #000;
 }
 a:hover {
-  color: #380b0b;
+  color: var(--red);
 }
 
 button,
