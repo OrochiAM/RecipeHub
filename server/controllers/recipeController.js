@@ -43,9 +43,7 @@ const clean = (value) => String(value ?? '').trim();
 
 export const getRecipes = async (req, res) => {
   try {
-    const { rows } = await pool.query(
-      `${SELECT_RECIPES} order by lower(r.title), r.id`,
-    );
+    const { rows } = await pool.query(`${SELECT_RECIPES} order by r.id desc`);
     res.json(rows);
   } catch (err) {
     console.error(err);
