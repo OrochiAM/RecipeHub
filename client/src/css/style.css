@@ -226,6 +226,7 @@ body:has(.user-page) .navbar {
   justify-content: center;
   align-items: center;
   border-radius: var(--border-radius);
+  background-color: var(--yellow);
 }
 .navbar nav .user-menu .user-btn img {
   width: 24px;
