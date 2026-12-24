@@ -27,9 +27,13 @@ button,
 input[type='checkbox'],
 input[type='file'],
 input[type='file']::file-selector-button {
-  font-family: 'Elms Sans';
   cursor: pointer;
   transition-duration: 0.2s;
+}
+
+input[type='file'],
+input[type='file']::file-selector-button {
+  font-family: 'Funnel Display';
 }
 
 input[type='text'],
@@ -192,10 +196,12 @@ body:has(.user-page) {
       }
 
       button {
+        height: auto;
+
         color: #000;
         font-weight: normal;
+        font-family: 'Funnel Display';
         transition-duration: 0s;
-        height: auto;
 
         &:hover {
           color: var(--red);
@@ -205,6 +211,83 @@ body:has(.user-page) {
               saturate(994%) hue-rotate(347deg) brightness(89%) contrast(111%);
           }
         }
+      }
+    }
+
+    .user-menu {
+      position: relative;
+
+      .user-toggle {
+        width: 50px;
+        height: 50px;
+        margin: 0;
+
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 11;
+
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      .user-btn {
+        width: 50px;
+        height: 50px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: var(--border-radius);
+
+        img {
+          width: 24px;
+        }
+      }
+
+      .user-toggle:focus-visible ~ .user-btn {
+        outline: 2px solid var(--red);
+      }
+
+      .user-toggle:checked ~ .user-btn {
+        background-color: var(--red);
+
+        img {
+          filter: brightness(0) invert(1);
+        }
+      }
+
+      .user-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9;
+      }
+
+      .user-dropdown {
+        display: none;
+        width: 250px;
+        padding: 2em;
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1em;
+        position: absolute;
+        top: calc(100% + 0.6em);
+        right: 0;
+        z-index: 10;
+
+        background-color: var(--dark-beige);
+        border-radius: var(--border-radius);
+      }
+
+      .user-toggle:checked ~ .user-overlay {
+        display: block;
+      }
+
+      .user-toggle:checked ~ .user-dropdown {
+        display: flex;
       }
     }
   }
@@ -281,6 +364,28 @@ body:has(.user-page) {
         padding: 0;
         align-items: start;
         justify-content: start;
+      }
+
+      .user-menu .user-dropdown {
+        min-width: 0;
+        padding: 1em 0 0;
+
+        position: static;
+        background-color: transparent;
+      }
+    }
+
+    .user-menu {
+      display: contents;
+
+      .user-toggle,
+      .user-btn,
+      .user-overlay {
+        display: none !important;
+      }
+
+      .user-dropdown {
+        display: contents !important;
       }
     }
   }

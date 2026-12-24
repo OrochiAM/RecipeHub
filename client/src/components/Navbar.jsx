@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 
 import { useAuth } from '../context/AuthContext';
 
@@ -15,6 +15,7 @@ import BurgerIcon from '../assets/burger/burger-whole.svg';
 export default function Navbar() {
   const [shown, setShown] = useState(false);
   const { user, loading, logout } = useAuth();
+  const { pathname } = useLocation();
 
   const toggleShown = () => {
     setShown((prev) => !prev);
@@ -58,43 +59,64 @@ export default function Navbar() {
               <p>Browse</p>
             </NavLink>
           </li>
-          {user && (
-            <li>
-              <NavLink
-                end
-                to="/publish"
-                className={({ isActive }) => (isActive ? 'active' : null)}
-              >
-                <img src={AddIcon} alt="" />
-                <p>Publish Recipe</p>
-              </NavLink>
-            </li>
-          )}
+
           {!loading && (
             <>
               {user ? (
-                <>
-                  <li>
-                    <button
-                      type="button"
-                      className="logout-btn"
-                      onClick={logout}
-                    >
-                      <img src={LogoutIcon} alt="" />
-                      <p>Logout</p>
-                    </button>
-                  </li>
-                  <li>
-                    <NavLink
-                      end
-                      to="/user/me"
-                      className={({ isActive }) => (isActive ? 'active' : null)}
-                    >
-                      <img src={UserIcon} alt="" />
-                      <p>User</p>
-                    </NavLink>
-                  </li>
-                </>
+                <li className="user-menu">
+                  <input
+                    key={pathname}
+                    type="checkbox"
+                    id="user-toggle"
+                    className="user-toggle"
+                    aria-label="Account menu"
+                  />
+                  <label htmlFor="user-toggle" className="user-btn">
+                    <img src={UserIcon} alt="" />
+                  </label>
+                  <label
+                    htmlFor="user-toggle"
+                    className="user-overlay"
+                    aria-hidden="true"
+                  ></label>
+
+                  <ul className="user-dropdown">
+                    <li>
+                      <NavLink
+                        end
+                        to="/publish"
+                        className={({ isActive }) =>
+                          isActive ? 'active' : null
+                        }
+                      >
+                        <img src={AddIcon} alt="" />
+                        <p>Publish Recipe</p>
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink
+                        end
+                        to="/user/me"
+                        className={({ isActive }) =>
+                          isActive ? 'active' : null
+                        }
+                      >
+                        <img src={UserIcon} alt="" />
+                        <p>My Account</p>
+                      </NavLink>
+                    </li>
+                    <li>
+                      <button
+                        type="button"
+                        className="logout-btn"
+                        onClick={logout}
+                      >
+                        <img src={LogoutIcon} alt="" />
+                        <p>Logout</p>
+                      </button>
+                    </li>
+                  </ul>
+                </li>
               ) : (
                 <>
                   <li>
