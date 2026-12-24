@@ -570,12 +570,17 @@ footer {
 }
 .comments .comment .right {
   width: 84%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.comments .comment .right .text {
   min-height: 100px;
   padding: 1em;
   padding-bottom: 2em;
   border-radius: var(--border-radius);
   background-color: var(--beige);
-  position: relative;
 }
 .comments .comment .right .date {
   position: absolute;

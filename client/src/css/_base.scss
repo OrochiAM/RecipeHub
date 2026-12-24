@@ -661,12 +661,19 @@ footer {
 
     .right {
       width: 84%;
-      min-height: 100px;
-      padding: 1em;
-      padding-bottom: 2em;
-      border-radius: var(--border-radius);
-      background-color: var(--beige);
       position: relative;
+
+      display: flex;
+      flex-direction: column;
+      gap: 0.5em;
+
+      .text {
+        min-height: 100px;
+        padding: 1em;
+        padding-bottom: 2em;
+        border-radius: var(--border-radius);
+        background-color: var(--beige);
+      }
 
       .date {
         position: absolute;

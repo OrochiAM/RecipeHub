@@ -83,9 +83,9 @@ export default function Comments({ recipeId }) {
         <div className="comment" key={c.id}>
           <div className="user-info">
             <img src="" alt="" />
-            <NavLink to={`/user/${c.userId}`}>{c.user}</NavLink>
           </div>
           <div className="right">
+            <NavLink to={`/user/${c.userId}`}>{c.user}:</NavLink>
             <p className="date">
               {new Date(c.createdAt).toLocaleDateString('de-DE')}
             </p>
