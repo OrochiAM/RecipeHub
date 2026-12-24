@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, NavLink } from 'react-router-dom';
 
 import Stars from '../components/Stars';
 import Tags from '../components/Tags';
@@ -7,6 +7,8 @@ import Loader from '../components/Loader';
 
 import { hourFormatString } from '../utils/format';
 import Comments from '../components/Comments';
+
+import ClockIcon from '../assets/tags/clock.svg';
 
 export default function RecipePage() {
   const [recipe, setRecipe] = useState(null);
@@ -55,15 +57,22 @@ export default function RecipePage() {
             <p className="recipe-title">{recipe.title}</p>
 
             <div className="stars-time">
-              <p>{hourFormatString(recipe.totalMinutes)}</p>
+              <div className="time">
+                <img src={ClockIcon} />
+                <p>{hourFormatString(recipe.totalMinutes)}</p>
+              </div>
               <Stars rating={recipe.rating} />
             </div>
+
+            <NavLink to={`/user/${recipe.authorId}`} className="user">
+              by {recipe.author}
+            </NavLink>
+
+            <p className="recipe-description">{recipe.description}</p>
 
             <div className="tags">
               <Tags tags={recipe.tags} variation="with-text" />
             </div>
-
-            <p className="recipe-description">{recipe.description}</p>
 
             <h2>INGREDIENTS:</h2>
             <div className="ingredients">

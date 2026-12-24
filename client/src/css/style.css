@@ -577,6 +577,7 @@ footer {
 .recipe-page .recipe {
   display: flex;
   justify-content: space-between;
+  min-height: calc(100vh - 100px - 2em);
 }
 .recipe-page .recipe .recipe-info {
   width: 35%;
@@ -606,6 +607,22 @@ footer {
   display: flex;
   justify-content: space-between;
 }
+.recipe-page .recipe .recipe-info .stars-time .time {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.recipe-page .recipe .recipe-info .stars-time .time img {
+  width: 22px;
+}
+.recipe-page .recipe .recipe-info .user {
+  font-size: 14px;
+}
+.recipe-page .recipe .recipe-info .recipe-description {
+  text-align: justify;
+  margin-top: 0.5em;
+  margin-bottom: 1em;
+}
 .recipe-page .recipe .recipe-info .tags {
   display: flex;
   flex-wrap: wrap;
@@ -626,10 +643,6 @@ footer {
 }
 .recipe-page .recipe .recipe-info .tags .tag img {
   width: 20px;
-}
-.recipe-page .recipe .recipe-info .recipe-description {
-  text-align: justify;
-  margin-bottom: 1em;
 }
 .recipe-page .recipe .recipe-info .ingredients ol {
   display: flex;
@@ -695,11 +708,10 @@ footer {
   }
   .recipe-page .recipe .recipe-steps {
     width: 100%;
-  }
-}
-@media (width < 750px) and (width < 900px) {
-  .recipe-page .recipe-steps {
     padding: 2em;
+  }
+  .recipe-page .recipe .recipe-steps .step img {
+    width: 80%;
   }
 }
 .recipe-page .comments {

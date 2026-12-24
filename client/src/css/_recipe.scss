@@ -6,6 +6,7 @@
   .recipe {
     display: flex;
     justify-content: space-between;
+    min-height: calc(100vh - 100px - 2em);
 
     .recipe-info {
       width: 35%;
@@ -40,6 +41,27 @@
       .stars-time {
         display: flex;
         justify-content: space-between;
+
+        .time {
+          display: flex;
+          align-items: center;
+          gap: 0.5em;
+
+          img {
+            width: 22px;
+          }
+        }
+      }
+
+      .user {
+        font-size: 14px;
+      }
+
+      .recipe-description {
+        text-align: justify;
+
+        margin-top: 0.5em;
+        margin-bottom: 1em;
       }
 
       .tags {
@@ -69,12 +91,6 @@
             width: 20px;
           }
         }
-      }
-
-      .recipe-description {
-        text-align: justify;
-
-        margin-bottom: 1em;
       }
 
       .ingredients {
@@ -166,12 +182,13 @@
 
       .recipe-steps {
         width: 100%;
-      }
-    }
-
-    @media (width < 900px) {
-      .recipe-steps {
         padding: 2em;
+
+        .step {
+          img {
+            width: 80%;
+          }
+        }
       }
     }
   }
