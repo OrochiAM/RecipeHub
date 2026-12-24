@@ -41,6 +41,12 @@
 
   .general-info {
     left: 4em;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      appearance: none;
+      display: none;
+    }
   }
 
   .preparation-info {
@@ -189,7 +195,38 @@
     field-sizing: content;
     width: 100%;
 
-    min-height: 10lh;
+    min-height: 5lh;
+  }
+
+  .current-image {
+    width: 100%;
+    min-height: 200px;
+
+    border: solid 3px var(--beige);
+    border-radius: var(--border-radius);
+    background-image: url('../assets/tags/camera.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100px;
+
+    &.has-image {
+      background-size: cover;
+    }
+  }
+
+  input[type='file']::file-selector-button {
+    padding: 1em;
+    margin-right: 1em;
+    margin-top: 0.5em;
+
+    color: var(--white);
+    border-radius: var(--border-radius);
+    border: none;
+    background-color: var(--green);
+
+    &:hover {
+      background-color: var(--dark-green);
+    }
   }
 }
 

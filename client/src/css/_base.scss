@@ -24,7 +24,10 @@ a {
 }
 
 button,
-input[type='checkbox'] {
+input[type='checkbox'],
+input[type='file'],
+input[type='file']::file-selector-button {
+  font-family: 'Elms Sans';
   cursor: pointer;
   transition-duration: 0.2s;
 }

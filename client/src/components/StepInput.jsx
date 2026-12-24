@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import ImageInput from './ImageInput';
+
 export default function StepInput({
   index,
   step,
@@ -7,6 +10,8 @@ export default function StepInput({
   removeStep,
   moveStep,
 }) {
+  const [showImage, setShowImage] = useState(false);
+
   return (
     <div className="step-input-container">
       <label className="input-label">
@@ -16,6 +21,17 @@ export default function StepInput({
           value={step.text}
           onChange={(e) => updateStep(index, 'text', e.target.value)}
         />
+        {showImage && (
+          <ImageInput name={`stepImage${index}`} label="Image (optional):" />
+        )}
+        <button
+          type="button"
+          className="toggle-image"
+          onClick={() => setShowImage((show) => !show)}
+        >
+          {showImage ? 'Remove Image' : 'Add Image'}
+          <span>{showImage ? '−' : '+'}</span>
+        </button>
       </label>
       <div className="number-delete">
         <p>#{index + 1}</p>

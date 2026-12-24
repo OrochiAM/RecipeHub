@@ -40,7 +40,10 @@ a:hover {
 }
 
 button,
-input[type=checkbox] {
+input[type=checkbox],
+input[type=file],
+input[type=file]::file-selector-button {
+  font-family: "Elms Sans";
   cursor: pointer;
   transition-duration: 0.2s;
 }
@@ -737,6 +740,12 @@ footer {
 }
 .publish-page .general-info {
   left: 4em;
+  overflow-y: auto;
+}
+.publish-page .general-info::-webkit-scrollbar {
+  -webkit-appearance: none;
+          appearance: none;
+  display: none;
 }
 .publish-page .preparation-info {
   margin-left: calc(21% + 3em);
@@ -848,7 +857,32 @@ footer {
   resize: none;
   field-sizing: content;
   width: 100%;
-  min-height: 10lh;
+  min-height: 5lh;
+}
+.input-label .current-image {
+  width: 100%;
+  min-height: 200px;
+  border: solid 3px var(--beige);
+  border-radius: var(--border-radius);
+  background-image: url("../assets/tags/camera.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100px;
+}
+.input-label .current-image.has-image {
+  background-size: cover;
+}
+.input-label input[type=file]::file-selector-button {
+  padding: 1em;
+  margin-right: 1em;
+  margin-top: 0.5em;
+  color: var(--white);
+  border-radius: var(--border-radius);
+  border: none;
+  background-color: var(--green);
+}
+.input-label input[type=file]::file-selector-button:hover {
+  background-color: var(--dark-green);
 }
 
 @media (width < 1000px) {

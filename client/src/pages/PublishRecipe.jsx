@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
 import useList from '../hooks/useList';
 
 import IngredientInput from '../components/IngredientInput';
 import TagInput from '../components/TagInput';
 import StepInput from '../components/StepInput';
 import TimeInput from '../components/TimeInput';
+import ImageInput from '../components/ImageInput';
 
 const newIngredient = () => ({ amount: '', unit: '', name: '' });
 const newStep = () => ({ text: '' });
@@ -26,21 +26,16 @@ export default function PublishRecipe() {
     setSubmitting(true);
 
     const form = new FormData(e.currentTarget);
+    form.set('totalMinutes', time);
+    form.set('tags', JSON.stringify(tags));
+    form.set('ingredients', JSON.stringify(ingredients.items));
+    form.set(
+      'steps',
+      JSON.stringify(steps.items.map(({ text }) => ({ text }))),
+    );
 
     try {
-      const res = await fetch('/api/recipes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: form.get('title'),
-          description: form.get('description'),
-          totalMinutes: time,
-          tags,
-          ingredients: ingredients.items,
-          steps: steps.items,
-        }),
-      });
-
+      const res = await fetch('/api/recipes', { method: 'POST', body: form });
       const data = await res.json();
 
       if (!res.ok) throw new Error(data.message || 'Could not publish recipe');
@@ -79,10 +74,7 @@ export default function PublishRecipe() {
             />
           </label>
 
-          <label className="input-label">
-            Image:
-            <input type="file" name="image" id="image" accept="image/*" />
-          </label>
+          <ImageInput />
         </section>
 
         <section className="preparation-info">

@@ -1,4 +1,30 @@
 import { pool } from '../data/db.js';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { put, del } from '@vercel/blob';
+
+const IMAGE_EXT = {
+  'image/jpeg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp',
+};
+
+const parseJson = (value, fallback) => {
+  try {
+    return JSON.parse(value) ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const storeImage = async (file) => {
+  const blob = await put(
+    `recipes/${randomUUID()}${IMAGE_EXT[file.mimetype]}`,
+    file.buffer,
+    { access: 'public', contentType: file.mimetype },
+  );
+  return blob.url;
+};
 
 export const SELECT_RECIPES = `
   select r.id, r.title, r.description, r.tags, r.ingredients, r.steps, r.author_id as "authorId",
@@ -17,7 +43,9 @@ const clean = (value) => String(value ?? '').trim();
 
 export const getRecipes = async (req, res) => {
   try {
-    const { rows } = await pool.query(`${SELECT_RECIPES} order by r.id desc`);
+    const { rows } = await pool.query(
+      `${SELECT_RECIPES} order by lower(r.title), r.id`,
+    );
     res.json(rows);
   } catch (err) {
     console.error(err);
@@ -55,11 +83,14 @@ export const createRecipe = async (req, res) => {
   const title = clean(body.title);
   const description = clean(body.description);
   const totalMinutes = Number(body.totalMinutes);
-  const tags = Array.isArray(body.tags)
-    ? body.tags.map(clean).filter(Boolean)
-    : [];
 
-  const ingredients = (Array.isArray(body.ingredients) ? body.ingredients : [])
+  const rawTags = parseJson(body.tags, []);
+  const rawIngredients = parseJson(body.ingredients, []);
+  const rawSteps = parseJson(body.steps, []);
+
+  const tags = Array.isArray(rawTags) ? rawTags.map(clean).filter(Boolean) : [];
+
+  const ingredients = (Array.isArray(rawIngredients) ? rawIngredients : [])
     .map((i) => ({
       amount: clean(i?.amount),
       unit: clean(i?.unit),
@@ -67,8 +98,17 @@ export const createRecipe = async (req, res) => {
     }))
     .filter((i) => i.name);
 
-  const steps = (Array.isArray(body.steps) ? body.steps : [])
-    .map((s) => ({ text: clean(s?.text) }))
+  let coverFile = null;
+  const stepFiles = {};
+
+  for (const f of req.files ?? []) {
+    const match = /^stepImage(\d+)$/.exec(f.fieldname);
+    if (match) stepFiles[Number(match[1])] = f;
+    else if (f.fieldname === 'image') coverFile = f;
+  }
+
+  const steps = (Array.isArray(rawSteps) ? rawSteps : [])
+    .map((s, i) => ({ text: clean(s?.text), file: stepFiles[i] }))
     .filter((s) => s.text);
 
   if (
@@ -84,25 +124,44 @@ export const createRecipe = async (req, res) => {
     });
   }
 
+  const uploaded = [];
+  const store = async (file) => {
+    const url = await storeImage(file);
+    uploaded.push(url);
+    return url;
+  };
+
   try {
+    const imageUrl = coverFile ? await store(coverFile) : null;
+
+    const savedSteps = [];
+    for (const s of steps) {
+      savedSteps.push({
+        text: s.text,
+        image: s.file ? await store(s.file) : null,
+      });
+    }
+
     const { rows } = await pool.query(
       `insert into recipes
-         (author_id, title, description, total_minutes, tags, ingredients, steps)
-       values ($1, $2, $3, $4, $5, $6, $7)
+         (author_id, title, description, image_url, total_minutes, tags, ingredients, steps)
+       values ($1, $2, $3, $4, $5, $6, $7, $8)
        returning id`,
       [
         req.session.userId,
         title,
         description,
+        imageUrl,
         totalMinutes,
         tags,
         JSON.stringify(ingredients),
-        JSON.stringify(steps),
+        JSON.stringify(savedSteps),
       ],
     );
 
     res.status(201).json(rows[0]);
   } catch (err) {
+    await Promise.all(uploaded.map((url) => del(url).catch(() => {})));
     console.error(err);
     res.status(500).json({ message: 'Could not publish recipe' });
   }
