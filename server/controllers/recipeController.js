@@ -34,6 +34,7 @@ export const SELECT_RECIPES = `
         ) as "imageUrl",
         r.total_minutes as "totalMinutes",
         (select round(avg(value), 1) from ratings where recipe_id = r.id)::float as rating,
+        (select count(*)::int from ratings where recipe_id = r.id) as "ratingCount",
         concat_ws(' ', u.first_name, u.last_name) as author
   from recipes r
   join users u on u.id = r.author_id
@@ -271,7 +272,11 @@ export const rateRecipe = async (req, res) => {
       id,
     ]);
 
-    res.json({ rating: rows[0].rating, myRating: value });
+    res.json({
+      rating: rows[0].rating,
+      ratingCount: rows[0].ratingCount,
+      myRating: value,
+    });
   } catch (err) {
     if (err.code === '23503') {
       return res.status(404).json({ message: 'Recipe not found' });

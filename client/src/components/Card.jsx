@@ -11,7 +11,7 @@ export default function Card({ recipe }) {
       <NavLink key={recipe.id} to={`/recipes/${recipe.id}`}>
         <div className="tags-rating">
           <Tags tags={recipe.tags} />
-          <Stars rating={recipe.rating} />
+          <Stars rating={recipe.rating} count={recipe.ratingCount} />
         </div>
         {recipe.imageUrl && <img src={recipe.imageUrl} alt="" />}
         <p className="title" title={recipe.title}>

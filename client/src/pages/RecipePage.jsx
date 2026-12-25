@@ -39,7 +39,13 @@ export default function RecipePage() {
     if (!res.ok) return;
 
     const data = await res.json();
-    setRecipe((r) => ({ ...r, rating: data.rating }));
+
+    setRecipe((r) => ({
+      ...r,
+      rating: data.rating,
+      ratingCount: data.ratingCount,
+    }));
+
     setMyRating(data.myRating);
   };
 
@@ -91,7 +97,7 @@ export default function RecipePage() {
                 <img src={ClockIcon} />
                 <p>{hourFormatString(recipe.totalMinutes)}</p>
               </div>
-              <Stars rating={recipe.rating} />
+              <Stars rating={recipe.rating} count={recipe.ratingCount} />
             </div>
 
             <NavLink to={`/user/${recipe.authorId}`} className="user">
