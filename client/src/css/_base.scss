@@ -578,8 +578,8 @@ body:has(.user-page) {
   height: 100vh;
   padding-top: 100px;
 
-  position: absolute;
-
+  position: fixed;
+  z-index: 4;
   display: flex;
   justify-content: center;
   align-items: center;
