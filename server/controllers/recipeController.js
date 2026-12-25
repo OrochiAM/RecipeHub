@@ -28,13 +28,13 @@ const storeImage = async (file) => {
 
 export const SELECT_RECIPES = `
   select r.id, r.title, r.description, r.tags, r.ingredients, r.steps, r.author_id as "authorId",
-         coalesce(
-           r.image_url,
-           'https://placehold.co/600x400?text=' || replace(r.title, ' ', '+')
-         ) as "imageUrl",
-         r.total_minutes as "totalMinutes",
-         r.rating::float as rating,
-         concat_ws(' ', u.first_name, u.last_name) as author
+        coalesce(
+          r.image_url,
+          'https://placehold.co/600x400?text=' || replace(r.title, ' ', '+')
+        ) as "imageUrl",
+        r.total_minutes as "totalMinutes",
+        (select round(avg(value), 1) from ratings where recipe_id = r.id)::float as rating,
+        concat_ws(' ', u.first_name, u.last_name) as author
   from recipes r
   join users u on u.id = r.author_id
 `;
@@ -65,7 +65,17 @@ export const getRecipeById = async (req, res) => {
 
     if (!rows[0]) return res.status(404).json({ message: 'Recipe not found' });
 
-    res.json(rows[0]);
+    let myRating = null;
+
+    if (req.session.userId) {
+      const mine = await pool.query(
+        'select value from ratings where recipe_id = $1 and user_id = $2',
+        [id, req.session.userId],
+      );
+      myRating = mine.rows[0]?.value ?? null;
+    }
+
+    res.json({ ...rows[0], myRating });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Could not load recipe' });
@@ -142,9 +152,9 @@ export const createRecipe = async (req, res) => {
 
     const { rows } = await pool.query(
       `insert into recipes
-         (author_id, title, description, image_url, total_minutes, tags, ingredients, steps)
-       values ($1, $2, $3, $4, $5, $6, $7, $8)
-       returning id`,
+          (author_id, title, description, image_url, total_minutes, tags, ingredients, steps)
+        values ($1, $2, $3, $4, $5, $6, $7, $8)
+        returning id`,
       [
         req.session.userId,
         title,
@@ -180,10 +190,10 @@ export const getComments = async (req, res) => {
   try {
     const { rows } = await pool.query(
       `select ${COMMENT_FIELDS}
-       from comments c
-       join users u on u.id = c.user_id
-       where c.recipe_id = $1
-       order by c.created_at desc`,
+        from comments c
+        join users u on u.id = c.user_id
+        where c.recipe_id = $1
+        order by c.created_at desc`,
       [id],
     );
     res.json(rows);
@@ -214,13 +224,13 @@ export const createComment = async (req, res) => {
   try {
     const { rows } = await pool.query(
       `with c as (
-         insert into comments (recipe_id, user_id, text)
-         values ($1, $2, $3)
-         returning id, text, created_at, user_id
-       )
-       select ${COMMENT_FIELDS}
-       from c
-       join users u on u.id = c.user_id`,
+          insert into comments (recipe_id, user_id, text)
+          values ($1, $2, $3)
+          returning id, text, created_at, user_id
+        )
+        select ${COMMENT_FIELDS}
+        from c
+        join users u on u.id = c.user_id`,
       [id, req.session.userId, text],
     );
     res.status(201).json(rows[0]);
@@ -230,5 +240,43 @@ export const createComment = async (req, res) => {
     }
     console.error(err);
     res.status(500).json({ message: 'Could not post comment' });
+  }
+};
+
+export const rateRecipe = async (req, res) => {
+  if (!req.session.userId) {
+    return res.status(401).json({ message: 'Log in to rate' });
+  }
+
+  const id = Number(req.params.recipeId);
+  const value = Number(req.body?.value);
+
+  if (!Number.isInteger(id)) {
+    return res.status(404).json({ message: 'Recipe not found' });
+  }
+
+  if (!Number.isInteger(value) || value < 1 || value > 5) {
+    return res.status(400).json({ message: 'Rating must be 1 to 5' });
+  }
+
+  try {
+    await pool.query(
+      `insert into ratings (recipe_id, user_id, value)
+        values ($1, $2, $3)
+        on conflict (recipe_id, user_id) do update set value = excluded.value`,
+      [id, req.session.userId, value],
+    );
+
+    const { rows } = await pool.query(`${SELECT_RECIPES} where r.id = $1`, [
+      id,
+    ]);
+
+    res.json({ rating: rows[0].rating, myRating: value });
+  } catch (err) {
+    if (err.code === '23503') {
+      return res.status(404).json({ message: 'Recipe not found' });
+    }
+    console.error(err);
+    res.status(500).json({ message: 'Could not save rating' });
   }
 };

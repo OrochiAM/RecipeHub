@@ -19,11 +19,12 @@ app.use(
     secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
     resave: false,
     saveUninitialized: false,
+    rolling: true,
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
       secure: false,
-      maxAge: 1000 * 60 * 20,
+      maxAge: 1000 * 60 * 60 * 24 * 7,
     },
   }),
 );

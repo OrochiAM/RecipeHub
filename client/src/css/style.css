@@ -588,6 +588,24 @@ footer {
   right: 1em;
 }
 
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.stars img {
+  height: 19px;
+}
+.stars.interactive button {
+  all: unset;
+  display: flex;
+  cursor: pointer;
+  background-color: transparent;
+}
+.stars.interactive button:focus-visible {
+  outline: 2px solid var(--red);
+}
+
 .home-page {
   padding: 0;
 }
@@ -671,7 +689,7 @@ footer {
   width: 35%;
   display: flex;
   flex-direction: column;
-  gap: 0.5em;
+  gap: 1em;
 }
 .recipe-page .recipe .recipe-info .recipe-image {
   width: 100%;
@@ -708,8 +726,6 @@ footer {
 }
 .recipe-page .recipe .recipe-info .recipe-description {
   text-align: justify;
-  margin-top: 0.5em;
-  margin-bottom: 1em;
 }
 .recipe-page .recipe .recipe-info .tags {
   display: flex;

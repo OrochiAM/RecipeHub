@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
-import { useParams, NavLink } from 'react-router-dom';
+import { useParams, NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 import Stars from '../components/Stars';
 import Tags from '../components/Tags';
 import Loader from '../components/Loader';
+import Comments from '../components/Comments';
+
+import { useAuth } from '../context/AuthContext';
 
 import { hourFormatString } from '../utils/format';
-import Comments from '../components/Comments';
 
 import ClockIcon from '../assets/tags/clock.svg';
 
@@ -15,13 +17,41 @@ export default function RecipePage() {
   const [error, setError] = useState(null);
   const params = useParams();
 
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const [myRating, setMyRating] = useState(null);
+
+  const rate = async (value) => {
+    const res = await fetch(`/api/recipes/${recipe.id}/rating`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ value }),
+    });
+
+    if (res.status === 401) {
+      await logout();
+      navigate('/login', { state: { from: location } });
+      return;
+    }
+
+    if (!res.ok) return;
+
+    const data = await res.json();
+    setRecipe((r) => ({ ...r, rating: data.rating }));
+    setMyRating(data.myRating);
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       try {
         setError(null);
         const res = await fetch(`/api/recipes/${params.id}`);
         if (!res.ok) return setError('Recipe not found!');
-        setRecipe(await res.json());
+        const data = await res.json();
+        setRecipe(data);
+        setMyRating(data.myRating);
       } catch {
         setError('Something went wrong!');
       }
@@ -69,6 +99,13 @@ export default function RecipePage() {
             </NavLink>
 
             <p className="recipe-description">{recipe.description}</p>
+
+            {user && (
+              <div className="rate-recipe">
+                <h3>YOUR RATING:</h3>
+                <Stars rating={myRating ?? 0} onRate={rate} />
+              </div>
+            )}
 
             <div className="tags">
               <Tags tags={recipe.tags} variation="with-text" />

@@ -683,3 +683,23 @@ footer {
     }
   }
 }
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+
+  img {
+    height: 19px;
+  }
+
+  &.interactive button {
+    all: unset;
+    display: flex;
+    cursor: pointer;
+    background-color: transparent;
+    &:focus-visible {
+      outline: 2px solid var(--red);
+    }
+  }
+}
