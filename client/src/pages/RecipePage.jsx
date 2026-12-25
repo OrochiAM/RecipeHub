@@ -92,6 +92,12 @@ export default function RecipePage() {
 
             <p className="recipe-title">{recipe.title}</p>
 
+            {user?.id === recipe.authorId && (
+              <NavLink to={`/edit/${recipe.id}`} className="edit-btn">
+                Edit Recipe<span>✎</span>
+              </NavLink>
+            )}
+
             <div className="stars-time">
               <div className="time">
                 <img src={ClockIcon} />

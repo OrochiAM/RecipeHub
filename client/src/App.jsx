@@ -30,6 +30,7 @@ function App() {
 
             <Route element={<ProtectedRoute />}>
               <Route path="publish" element={<PublishRecipe />} />
+              <Route path="edit/:id" element={<PublishRecipe />} />
               <Route path="user/me" element={<User />} />
             </Route>
 

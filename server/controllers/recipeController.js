@@ -32,6 +32,7 @@ export const SELECT_RECIPES = `
           r.image_url,
           'https://placehold.co/600x400?text=' || replace(r.title, ' ', '+')
         ) as "imageUrl",
+        r.image_url is not null as "hasImage",
         r.total_minutes as "totalMinutes",
         (select round(avg(value), 1) from ratings where recipe_id = r.id)::float as rating,
         (select count(*)::int from ratings where recipe_id = r.id) as "ratingCount",
@@ -83,11 +84,20 @@ export const getRecipeById = async (req, res) => {
   }
 };
 
-export const createRecipe = async (req, res) => {
-  if (!req.session.userId) {
-    return res.status(401).json({ message: 'Log in to publish a recipe' });
-  }
+const createUploader = () => {
+  const uploaded = [];
 
+  return {
+    store: async (file) => {
+      const url = await storeImage(file);
+      uploaded.push(url);
+      return url;
+    },
+    cleanup: () => Promise.all(uploaded.map((url) => del(url).catch(() => {}))),
+  };
+};
+
+const readRecipeForm = (req) => {
   const body = req.body ?? {};
   const title = clean(body.title);
   const description = clean(body.description);
@@ -117,62 +127,160 @@ export const createRecipe = async (req, res) => {
   }
 
   const steps = (Array.isArray(rawSteps) ? rawSteps : [])
-    .map((s, i) => ({ text: clean(s?.text), file: stepFiles[i] }))
+    .map((s, i) => ({
+      text: clean(s?.text),
+      image: typeof s?.image === 'string' ? s.image : null,
+      file: stepFiles[i],
+    }))
     .filter((s) => s.text);
 
-  if (
-    !title ||
-    !description ||
-    !Number.isInteger(totalMinutes) ||
-    totalMinutes <= 0 ||
-    !ingredients.length ||
-    !steps.length
-  ) {
-    return res.status(400).json({
-      message: 'Title, description, time, ingredients and steps are required',
-    });
+  const valid = Boolean(
+    title &&
+    description &&
+    Number.isInteger(totalMinutes) &&
+    totalMinutes > 0 &&
+    ingredients.length &&
+    steps.length,
+  );
+
+  return {
+    valid,
+    title,
+    description,
+    totalMinutes,
+    tags,
+    ingredients,
+    steps,
+    coverFile,
+    removeImage: body.removeImage === 'on',
+  };
+};
+
+const INVALID_FORM =
+  'Title, description, time, ingredients and steps are required';
+export const createRecipe = async (req, res) => {
+  if (!req.session.userId) {
+    return res.status(401).json({ message: 'Log in to publish a recipe' });
   }
 
-  const uploaded = [];
-  const store = async (file) => {
-    const url = await storeImage(file);
-    uploaded.push(url);
-    return url;
-  };
+  const form = readRecipeForm(req);
+  if (!form.valid) return res.status(400).json({ message: INVALID_FORM });
+
+  const uploader = createUploader();
 
   try {
-    const imageUrl = coverFile ? await store(coverFile) : null;
+    const imageUrl = form.coverFile
+      ? await uploader.store(form.coverFile)
+      : null;
 
     const savedSteps = [];
-    for (const s of steps) {
+    for (const s of form.steps) {
       savedSteps.push({
         text: s.text,
-        image: s.file ? await store(s.file) : null,
+        image: s.file ? await uploader.store(s.file) : null,
       });
     }
 
     const { rows } = await pool.query(
       `insert into recipes
-          (author_id, title, description, image_url, total_minutes, tags, ingredients, steps)
-        values ($1, $2, $3, $4, $5, $6, $7, $8)
-        returning id`,
+         (author_id, title, description, image_url, total_minutes, tags, ingredients, steps)
+       values ($1, $2, $3, $4, $5, $6, $7, $8)
+       returning id`,
       [
         req.session.userId,
-        title,
-        description,
+        form.title,
+        form.description,
         imageUrl,
-        totalMinutes,
-        tags,
-        JSON.stringify(ingredients),
+        form.totalMinutes,
+        form.tags,
+        JSON.stringify(form.ingredients),
         JSON.stringify(savedSteps),
       ],
     );
 
     res.status(201).json(rows[0]);
   } catch (err) {
-    await Promise.all(uploaded.map((url) => del(url).catch(() => {})));
+    await uploader.cleanup();
     console.error(err);
     res.status(500).json({ message: 'Could not publish recipe' });
+  }
+};
+
+export const updateRecipe = async (req, res) => {
+  if (!req.session.userId) {
+    return res.status(401).json({ message: 'Log in to edit a recipe' });
+  }
+
+  const id = Number(req.params.recipeId);
+
+  if (!Number.isInteger(id)) {
+    return res.status(404).json({ message: 'Recipe not found' });
+  }
+
+  const form = readRecipeForm(req);
+  if (!form.valid) return res.status(400).json({ message: INVALID_FORM });
+
+  const uploader = createUploader();
+
+  try {
+    const { rows: found } = await pool.query(
+      'select author_id, image_url, steps from recipes where id = $1',
+      [id],
+    );
+    const current = found[0];
+
+    if (!current) return res.status(404).json({ message: 'Recipe not found' });
+
+    if (current.author_id !== req.session.userId) {
+      return res
+        .status(403)
+        .json({ message: 'You can only edit your own recipes' });
+    }
+
+    const oldStepImages = current.steps.map((s) => s.image).filter(Boolean);
+
+    let imageUrl = current.image_url;
+    if (form.coverFile) imageUrl = await uploader.store(form.coverFile);
+    else if (form.removeImage) imageUrl = null;
+
+    const savedSteps = [];
+    for (const s of form.steps) {
+      let image = null;
+
+      if (s.file) image = await uploader.store(s.file);
+      else if (s.image && oldStepImages.includes(s.image)) image = s.image;
+
+      savedSteps.push({ text: s.text, image });
+    }
+
+    await pool.query(
+      `update recipes
+        set title = $1, description = $2, image_url = $3, total_minutes = $4,
+            tags = $5, ingredients = $6, steps = $7
+        where id = $8`,
+      [
+        form.title,
+        form.description,
+        imageUrl,
+        form.totalMinutes,
+        form.tags,
+        JSON.stringify(form.ingredients),
+        JSON.stringify(savedSteps),
+        id,
+      ],
+    );
+
+    const kept = new Set([imageUrl, ...savedSteps.map((s) => s.image)]);
+    const unused = [current.image_url, ...oldStepImages].filter(
+      (url) => url && !kept.has(url),
+    );
+    await Promise.all(unused.map((url) => del(url).catch(() => {})));
+
+    res.json({ id });
+  } catch (err) {
+    await uploader.cleanup();
+    console.error(err);
+    res.status(500).json({ message: 'Could not save recipe' });
   }
 };
 

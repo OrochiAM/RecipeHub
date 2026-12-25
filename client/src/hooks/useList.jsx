@@ -2,8 +2,12 @@ import { useState } from 'react';
 
 let nextId = 0;
 
-export default function useList(createItem) {
-  const [items, setItems] = useState(() => [{ id: nextId++, ...createItem() }]);
+export default function useList(createItem, initial) {
+  const [items, setItems] = useState(() =>
+    initial?.length
+      ? initial.map((item) => ({ id: nextId++, ...item }))
+      : [{ id: nextId++, ...createItem() }],
+  );
 
   const add = () => {
     const item = { id: nextId++, ...createItem() };

@@ -21,6 +21,7 @@ export default function TagInput({ tags, setTags }) {
           <input
             type="checkbox"
             name="tag-input"
+            checked={tags.includes(t[0])}
             onChange={() => handleTags(t[0])}
           />
         </label>

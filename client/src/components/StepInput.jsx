@@ -10,7 +10,7 @@ export default function StepInput({
   removeStep,
   moveStep,
 }) {
-  const [showImage, setShowImage] = useState(false);
+  const [showImage, setShowImage] = useState(Boolean(step.image));
 
   return (
     <div className="step-input-container">
@@ -22,12 +22,19 @@ export default function StepInput({
           onChange={(e) => updateStep(index, 'text', e.target.value)}
         />
         {showImage && (
-          <ImageInput name={`stepImage${index}`} label="Image (optional):" />
+          <ImageInput
+            name={`stepImage${index}`}
+            label="Image (optional):"
+            initialUrl={step.image}
+          />
         )}
         <button
           type="button"
           className="toggle-image"
-          onClick={() => setShowImage((show) => !show)}
+          onClick={() => {
+            if (showImage) updateStep(index, 'image', null);
+            setShowImage((show) => !show);
+          }}
         >
           {showImage ? 'Remove Image' : 'Add Image'}
           <span>{showImage ? '−' : '+'}</span>
